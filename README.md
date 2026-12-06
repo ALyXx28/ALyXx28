@@ -1,4 +1,4 @@
-<h1 align="center">Welcome Creator, I'm <a href="https://github.com/ALyXx28">ALyXx28</a> 👋</h1>
+<h1 align="center">Welcome Creator, I'm ALyXx28 👋</h1>
 
 Mahasiswa **Sistem Informasi** yang sedang belajar membangun aplikasi nyata dengan **Java**. Saya lebih suka memahami *kenapa* dan *bagaimana* sesuatu bekerja daripada sekadar menghafal sintaks.
 
@@ -41,8 +41,8 @@ Mahasiswa **Sistem Informasi** yang sedang belajar membangun aplikasi nyata deng
 </p>
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=ALyXx28&show_icons=true&theme=radical&hide_border=true" alt="GitHub Stats" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ALyXx28&layout=compact&theme=radical&hide_border=true" alt="Most Used Languages" />
+  <img height="170" src="profile/stats.svg" alt="GitHub Stats" />
+  <img height="170" src="profile/top-langs.svg" alt="Most Used Languages" />
 </p>
 
 ---
