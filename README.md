@@ -1,18 +1,12 @@
 <p align="center">
-  <img src="profile/banner.svg" alt="ALyXx28 terminal banner" width="100%" />
+  <img src="profile/banner.svg" alt="ALyXx28, Mahasiswa Sistem Informasi" width="100%" />
 </p>
 
 <h1 align="center">Welcome Creator, I'm ALyXx28 👋</h1>
 
 <p align="center">
-  Mahasiswa <b>Sistem Informasi</b> yang sedang belajar membangun aplikasi nyata dengan <b>Java</b>.<br/>
+  Saya mahasiswa <b>Sistem Informasi</b> yang sedang belajar membangun aplikasi nyata dengan <b>Java</b>.<br/>
   Saya lebih suka memahami <i>kenapa</i> dan <i>bagaimana</i> sesuatu bekerja daripada sekadar menghafal sintaks.
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Terus_Belajar-00e5a0?style=for-the-badge&labelColor=0d1117" alt="Status" />
-  <img src="https://img.shields.io/badge/Fokus-Java_&_JavaFX-ED8B00?style=for-the-badge&labelColor=0d1117" alt="Fokus" />
-  <img src="https://img.shields.io/badge/Kuliah-Sistem_Informasi-4479A1?style=for-the-badge&labelColor=0d1117" alt="Kuliah" />
 </p>
 
 ---
@@ -22,7 +16,7 @@
 - 🎓 Mahasiswa S1 Sistem Informasi
 - 💻 Fokus belajar: pemrograman, algoritma, struktur data, basis data, dan pengembangan perangkat lunak
 - 🎯 Tujuan: menjadi software developer yang kompeten, jujur, dan terus belajar
-- 🌱 Sedang mendalami Java, JavaFX, dan MySQL lewat praktikum dan proyek kuliah
+- 🌱 Sedang mendalami basis data MySQL lewat praktikum dan proyek kuliah
 
 <details>
 <summary><b>🧠 Cara saya belajar</b></summary>
@@ -41,9 +35,9 @@
 
 | Status | Teknologi |
 | :--- | :--- |
-| 🟢 **Dikuasai** | PHP · HTML · CSS · Tailwind CSS · Laravel · Maven |
-| 🟡 **Sedang dipelajari** | Java 25 · JavaFX 27 · MySQL dan JDBC · Git dan GitHub |
-| ⚪ **Berikutnya** | Struktur data · Algoritma · Linux · JavaScript · API |
+| 🟢 **Dikuasai** | Java 25, JavaFX 27, Maven, PHP, HTML, CSS, Tailwind CSS, Laravel |
+| 🟡 **Sedang dipelajari** | MySQL dan JDBC |
+| ⚪ **Berikutnya** | Struktur data, algoritma, Linux, JavaScript, API |
 
 ---
 
@@ -51,12 +45,12 @@
 
 <p align="center">
   <b>Dikuasai</b><br/><br/>
-  <img src="https://skillicons.dev/icons?i=php,html,css,tailwind,laravel,maven&perline=6" alt="Dikuasai" />
+  <img src="https://skillicons.dev/icons?i=java,maven,php,html,css,tailwind,laravel&perline=7" alt="Teknologi yang dikuasai" />
 </p>
 
 <p align="center">
   <b>Sedang dipelajari</b><br/><br/>
-  <img src="https://skillicons.dev/icons?i=java,mysql,git,github,linux&perline=5" alt="Sedang dipelajari" />
+  <img src="https://skillicons.dev/icons?i=mysql&perline=1" alt="Teknologi yang sedang dipelajari" />
 </p>
 
 ---
@@ -64,7 +58,7 @@
 ## 📊 GitHub Stats
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=ALyXx28&background=0d1117&border=1f2a37&stroke=1f2a37&ring=00e5a0&fire=00e5a0&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=00e5a0&sideLabels=c9d1d9&dates=8b949e&dividers=1f2a37&hide_border=false" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=ALyXx28&background=12307A&border=3A5CB0&stroke=3A5CB0&ring=FFD24A&fire=FFD24A&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=FFD24A&sideLabels=DCE8FF&dates=9DB6EA&dividers=3A5CB0&hide_border=false" alt="GitHub Streak" />
 </p>
 
 <p align="center">
@@ -77,14 +71,11 @@
 ## 📫 Hubungi Saya
 
 <p align="center">
-  <a href="https://github.com/ALyXx28">
-    <img src="https://img.shields.io/badge/GitHub-ALyXx28-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
+  Temukan saya di GitHub: <a href="https://github.com/ALyXx28"><b>github.com/ALyXx28</b></a>
 </p>
 
 ---
 
 <p align="center">
-  <i>"Pahami alasannya dulu, baru hafalkan caranya."</i><br/><br/>
-  ⭐ Masih dalam perjalanan belajar, dan akan terus bertambah.
+  <i>Pahami alasannya dulu, baru hafalkan caranya.</i>
 </p>
