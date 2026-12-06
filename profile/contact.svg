@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="218" viewBox="0 0 860 218">
+  <defs>
+    <pattern id="dotGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#3A3E45"/>
+    </pattern>
+  </defs>
+
+  <style>
+    @keyframes arrowSlide {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(4px); }
+    }
+    @keyframes statusBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .arrow-icon { animation: arrowSlide 1.6s ease-in-out infinite; }
+    .online-dot { animation: statusBlink 2.2s ease-in-out infinite; }
+  </style>
+
+  <!-- Outer Window -->
+  <rect x="0.5" y="0.5" width="859" height="217" rx="12" fill="#2B2E33" stroke="#4A4F57"/>
+  <rect x="4" y="4" width="852" height="210" rx="9" fill="url(#dotGrid)"/>
+
+  <!-- Top Bar -->
+  <path d="M 0.5 12 Q 0.5 0.5 12 0.5 L 848 0.5 Q 859.5 0.5 859.5 12 L 859.5 26 L 0.5 26 Z" fill="#212429"/>
+  <line x1="0.5" y1="26" x2="859.5" y2="26" stroke="#4A4F57" stroke-width="0.8"/>
+  <circle cx="18" cy="13" r="4" fill="#6E737D"/>
+  <circle cx="32" cy="13" r="4" fill="#545860"/>
+  <circle cx="46" cy="13" r="4" fill="#3A3E45"/>
+  <text x="66" y="17" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" fill="#A0A5AC">
+    alyxx28@sistem-informasi: ~/connect/socials
+  </text>
+
+  <!-- Left Entity Card -->
+  <rect x="36" y="44" width="338" height="150" rx="8" fill="#1E2126" stroke="#8E939B" stroke-width="1.4"/>
+  <path d="M 36 52 Q 36 44 44 44 L 366 44 Q 374 44 374 52 L 374 72 L 36 72 Z" fill="#D2D5DA"/>
+  <text x="52" y="62" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700" fill="#1E2126">SOCIAL_ENDPOINTS</text>
+  <circle cx="356" cy="58" r="4.5" fill="#2B2E33" class="online-dot"/>
+
+  <line x1="36" y1="102" x2="374" y2="102" stroke="#363A40" stroke-width="1"/>
+  <line x1="36" y1="132" x2="374" y2="132" stroke="#363A40" stroke-width="1"/>
+  <line x1="36" y1="162" x2="374" y2="162" stroke="#363A40" stroke-width="1"/>
+
+  <text x="52" y="92" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" fill="#A0A5AC">github    :</text>
+  <text x="138" y="92" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#F4F5F7">@ALyXx28</text>
+
+  <text x="52" y="122" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" fill="#A0A5AC">instagram :</text>
+  <text x="138" y="122" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#F4F5F7">@alfdjriyy__</text>
+
+  <text x="52" y="152" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" fill="#A0A5AC">tiktok    :</text>
+  <text x="138" y="152" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#F4F5F7">@alyxx28_</text>
+
+  <text x="52" y="182" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" fill="#A0A5AC">discord   :</text>
+  <text x="138" y="182" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#F4F5F7">ALyXx28</text>
+
+  <!-- Right Heading & 2x2 Grid Buttons -->
+  <text x="410" y="72" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="700" fill="#F4F5F7">
+    Tertarik Berdiskusi atau Kolaborasi?
+  </text>
+  <text x="410" y="95" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="12.5" fill="#A0A5AC">
+    Terhubung melalui GitHub, Instagram, TikTok, atau Discord.
+  </text>
+
+  <!-- Row 1: GitHub & Instagram -->
+  <a href="https://github.com/ALyXx28" target="_blank">
+    <rect x="410" y="114" width="194" height="34" rx="7" fill="#D2D5DA"/>
+    <text x="496" y="136" text-anchor="middle" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E2126">GitHub</text>
+    <text x="546" y="136" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E2126" class="arrow-icon">→</text>
+  </a>
+
+  <a href="https://www.instagram.com/alfdjriyy__?cnvx=eWU2emlidzBsNGpw" target="_blank">
+    <rect x="618" y="114" width="194" height="34" rx="7" fill="#1E2126" stroke="#8E939B" stroke-width="1.3"/>
+    <text x="704" y="136" text-anchor="middle" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F4F5F7">Instagram</text>
+    <text x="758" y="136" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#D2D5DA" class="arrow-icon">→</text>
+  </a>
+
+  <!-- Row 2: TikTok & Discord -->
+  <a href="https://www.tiktok.com/@alyxx28_" target="_blank">
+    <rect x="410" y="158" width="194" height="34" rx="7" fill="#1E2126" stroke="#8E939B" stroke-width="1.3"/>
+    <text x="496" y="180" text-anchor="middle" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F4F5F7">TikTok</text>
+    <text x="546" y="180" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#D2D5DA" class="arrow-icon">→</text>
+  </a>
+
+  <a href="https://discord.com/users/1116150319219482758" target="_blank">
+    <rect x="618" y="158" width="194" height="34" rx="7" fill="#1E2126" stroke="#8E939B" stroke-width="1.3"/>
+    <text x="704" y="180" text-anchor="middle" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F4F5F7">Discord</text>
+    <text x="754" y="180" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#D2D5DA" class="arrow-icon">→</text>
+  </a>
+</svg>
