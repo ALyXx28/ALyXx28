@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="28" viewBox="0 0 860 28">
   <defs>
     <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F4F5F7" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#F4F5F7" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#F4F5F7" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#D2D5DA" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#D2D5DA" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#D2D5DA" stop-opacity="0"/>
     </linearGradient>
   </defs>
 
@@ -13,22 +13,18 @@
       100% { transform: translateX(900px); }
     }
     @keyframes glowNode {
-      0%, 100% { stroke: #8E939B; }
-      50% { stroke: #F4F5F7; }
+      0%, 100% { stroke: #6E737D; }
+      50% { stroke: #D2D5DA; }
     }
-    .scanner { animation: scanPulse 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-    .erd-node { animation: glowNode 3.5s ease-in-out infinite; }
+    .scanner { animation: scanPulse 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .erd-node { animation: glowNode 3.8s ease-in-out infinite; }
   </style>
 
-  <!-- Base Lines -->
   <line x1="0" y1="14" x2="395" y2="14" stroke="#4A4F57" stroke-width="1.2"/>
   <line x1="465" y1="14" x2="860" y2="14" stroke="#4A4F57" stroke-width="1.2"/>
-
-  <!-- Moving Light Pulse -->
   <rect x="0" y="13" width="160" height="2" fill="url(#pulseGrad)" class="scanner"/>
 
-  <!-- Center ERD One-to-Many Symbol -->
-  <g stroke="#8E939B" stroke-width="1.6" fill="none" class="erd-node">
+  <g stroke="#6E737D" stroke-width="1.6" fill="none" class="erd-node">
     <line x1="412" y1="7" x2="412" y2="21"/>
     <line x1="412" y1="14" x2="448" y2="14"/>
     <polyline points="448,7 434,14 448,21"/>

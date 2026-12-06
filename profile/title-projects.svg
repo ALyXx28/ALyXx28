@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="72" viewBox="0 0 860 72">
+  <defs>
+    <pattern id="dotGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#3A3E45"/>
+    </pattern>
+  </defs>
+
+  <style>
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+    @keyframes scanBar {
+      0% { transform: translateX(-120px); }
+      100% { transform: translateX(880px); }
+    }
+    .cursor { animation: blinkCursor 1.1s infinite; }
+    .scan-glow { animation: scanBar 4.5s linear infinite; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="859" height="71" rx="10" fill="#2B2E33" stroke="#4A4F57"/>
+  <rect x="4" y="4" width="852" height="64" rx="7" fill="url(#dotGrid)"/>
+
+  <path d="M 0.5 10 Q 0.5 0.5 10 0.5 L 850 0.5 Q 859.5 0.5 859.5 10 L 859.5 24 L 0.5 24 Z" fill="#212429"/>
+  <line x1="0.5" y1="24" x2="859.5" y2="24" stroke="#4A4F57" stroke-width="0.8"/>
+
+  <circle cx="18" cy="12.5" r="4" fill="#6E737D"/>
+  <circle cx="32" cy="12.5" r="4" fill="#545860"/>
+  <circle cx="46" cy="12.5" r="4" fill="#3A3E45"/>
+
+  <text x="66" y="16" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" fill="#A0A5AC">
+    alyxx28@sistem-informasi: ~/readme/projects
+  </text>
+  <text x="844" y="16" text-anchor="end" font-family="'Consolas', 'Courier New', monospace" font-size="10" font-weight="700" fill="#D2D5DA">
+    [MODULE 02]
+  </text>
+
+  <rect x="0" y="69.5" width="120" height="1.5" fill="#D2D5DA" opacity="0.4" class="scan-glow"/>
+
+  <text x="20" y="51" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" fill="#D2D5DA">
+    $ ./list_repos.sh
+  </text>
+
+  <line x1="255" y1="36" x2="255" y2="57" stroke="#4A4F57" stroke-width="1.5"/>
+
+  <text x="272" y="52" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="17" font-weight="700" fill="#F4F5F7">
+    Featured Projects <tspan font-family="'Consolas', monospace" font-size="14" fill="#D2D5DA" class="cursor">_</tspan>
+  </text>
+</svg>

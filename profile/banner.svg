@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="260" viewBox="0 0 860 260">
   <defs>
-    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#363A40" stroke-width="0.8"/>
+    <pattern id="dotGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#3A3E45"/>
     </pattern>
   </defs>
 
@@ -17,6 +17,10 @@
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-3px); }
     }
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
     .erd-line {
       stroke-dasharray: 6 6;
       animation: flowDash 1.2s linear infinite;
@@ -24,72 +28,86 @@
     .pk-badge { animation: pulseKey 2.4s ease-in-out infinite; }
     .table-left { animation: cardFloat 4.5s ease-in-out infinite; }
     .table-right { animation: cardFloat 4.5s ease-in-out 1.2s infinite; }
+    .cursor { animation: blinkCursor 1.1s infinite; }
   </style>
 
-  <!-- Background & Blueprint Grid -->
-  <rect x="0.5" y="0.5" width="859" height="259" rx="14" fill="#2B2E33" stroke="#4A4F57"/>
-  <rect x="10" y="10" width="840" height="240" rx="10" fill="url(#grid)" stroke="#3D4249" stroke-width="0.8"/>
+  <!-- Main Window -->
+  <rect x="0.5" y="0.5" width="859" height="259" rx="12" fill="#2B2E33" stroke="#4A4F57"/>
+  <rect x="4" y="4" width="852" height="252" rx="9" fill="url(#dotGrid)"/>
+
+  <!-- Window Top Bar -->
+  <path d="M 0.5 12 Q 0.5 0.5 12 0.5 L 848 0.5 Q 859.5 0.5 859.5 12 L 859.5 28 L 0.5 28 Z" fill="#212429"/>
+  <line x1="0.5" y1="28" x2="859.5" y2="28" stroke="#4A4F57" stroke-width="0.9"/>
+
+  <!-- Grayscale Window Dots -->
+  <circle cx="20" cy="14" r="4.5" fill="#6E737D"/>
+  <circle cx="36" cy="14" r="4.5" fill="#545860"/>
+  <circle cx="52" cy="14" r="4.5" fill="#3A3E45"/>
+
+  <text x="74" y="18" font-family="'Consolas', 'Courier New', monospace" font-size="11" fill="#A0A5AC">
+    alyxx28@sistem-informasi: ~/profile/overview
+  </text>
+  <text x="842" y="18" text-anchor="end" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#D2D5DA">
+    [SYS.ACTIVE]
+  </text>
 
   <!-- Left Content -->
-  <text x="44" y="86" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#FFFFFF">
+  <text x="42" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#F4F5F7">
     ALyXx28
   </text>
-  <text x="44" y="114" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4" fill="#D5D8DC">
+  <text x="42" y="120" font-family="'Consolas', 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1.2" fill="#D2D5DA">
     SISTEM INFORMASI • JAVA &amp; DATABASE
   </text>
 
-  <!-- White Accent Bar -->
-  <rect x="44" y="132" width="110" height="4" rx="2" fill="#F4F5F7"/>
+  <!-- Silver Accent Bar -->
+  <rect x="42" y="138" width="110" height="3.5" rx="1.75" fill="#D2D5DA"/>
 
-  <text x="44" y="168" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="13" fill="#A0A5AC">
-    &gt; Building structured backend &amp; relational schemas
+  <text x="42" y="174" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" fill="#A0A5AC">
+    $ building --backend --relational-schemas
   </text>
-  <text x="44" y="192" font-family="'Consolas', 'Courier New', monospace" font-size="12" fill="#8E939B">
-    [1NF → 2NF → 3NF] • Clean Architecture
+  <text x="42" y="198" font-family="'Consolas', 'Courier New', monospace" font-size="12" fill="#8E939B">
+    [1NF → 2NF → 3NF] • Clean Architecture <tspan fill="#D2D5DA" class="cursor">_</tspan>
   </text>
 
   <!-- Right ERD Illustration -->
   <!-- Entity 1 (Left Table) -->
   <g class="table-left">
-    <rect x="394" y="52" width="196" height="118" rx="8" fill="#1D2024" stroke="#D5D8DC" stroke-width="1.5"/>
-    <path d="M 394 60 Q 394 52 402 52 L 582 52 Q 590 52 590 60 L 590 78 L 394 78 Z" fill="#D5D8DC"/>
-    <text x="408" y="69" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700" fill="#1D2024">PENGGUNA</text>
-    <line x1="394" y1="101" x2="590" y2="101" stroke="#363A40" stroke-width="1"/>
-    <line x1="394" y1="124" x2="590" y2="124" stroke="#363A40" stroke-width="1"/>
-    <line x1="394" y1="147" x2="590" y2="147" stroke="#363A40" stroke-width="1"/>
-    <rect x="548" y="83" width="28" height="14" rx="3" fill="#F4F5F7" class="pk-badge"/>
-    <text x="562" y="93" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="9" font-weight="700" fill="#1D2024">PK</text>
-    <text x="408" y="93" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#F4F5F7">id_user</text>
-    <text x="408" y="116" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#A0A5AC">username</text>
-    <text x="408" y="139" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#A0A5AC">role_akses</text>
+    <rect x="394" y="62" width="196" height="118" rx="8" fill="#1E2126" stroke="#8E939B" stroke-width="1.4"/>
+    <path d="M 394 70 Q 394 62 402 62 L 582 62 Q 590 62 590 70 L 590 88 L 394 88 Z" fill="#D2D5DA"/>
+    <text x="408" y="79" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700" fill="#1E2126">PENGGUNA</text>
+    <line x1="394" y1="111" x2="590" y2="111" stroke="#363A40" stroke-width="1"/>
+    <line x1="394" y1="134" x2="590" y2="134" stroke="#363A40" stroke-width="1"/>
+    <line x1="394" y1="157" x2="590" y2="157" stroke="#363A40" stroke-width="1"/>
+    <rect x="548" y="93" width="28" height="14" rx="3" fill="#D2D5DA" class="pk-badge"/>
+    <text x="562" y="103" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="9" font-weight="700" fill="#1E2126">PK</text>
+    <text x="408" y="103" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#F4F5F7">id_user</text>
+    <text x="408" y="126" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#A0A5AC">username</text>
+    <text x="408" y="149" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#A0A5AC">role_akses</text>
   </g>
 
   <!-- Animated Relationship Connector (One-to-Many) -->
-  <path d="M 590 90 L 624 90 L 624 143 L 658 143" fill="none" stroke="#545860" stroke-width="1.8"/>
-  <path d="M 590 90 L 624 90 L 624 143 L 658 143" fill="none" stroke="#F4F5F7" stroke-width="1.8" class="erd-line"/>
-  <!-- One Symbol -->
-  <line x1="598" y1="83" x2="598" y2="97" stroke="#F4F5F7" stroke-width="1.8"/>
-  <!-- Crow's Foot Symbol -->
-  <polyline points="658,135 642,143 658,151" fill="none" stroke="#F4F5F7" stroke-width="1.8"/>
-  <!-- Moving Data Packet Dot (Direct Path) -->
-  <circle r="3.5" fill="#FFFFFF">
-    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 590 90 L 624 90 L 624 143 L 658 143"/>
+  <path d="M 590 100 L 624 100 L 624 153 L 658 153" fill="none" stroke="#545860" stroke-width="1.8"/>
+  <path d="M 590 100 L 624 100 L 624 153 L 658 153" fill="none" stroke="#D2D5DA" stroke-width="1.8" class="erd-line"/>
+  <line x1="598" y1="93" x2="598" y2="107" stroke="#D2D5DA" stroke-width="1.8"/>
+  <polyline points="658,145 642,153 658,161" fill="none" stroke="#D2D5DA" stroke-width="1.8"/>
+  <circle r="3.5" fill="#F4F5F7">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 590 100 L 624 100 L 624 153 L 658 153"/>
   </circle>
 
   <!-- Entity 2 (Right Table) -->
   <g class="table-right">
-    <rect x="658" y="84" width="174" height="118" rx="8" fill="#1D2024" stroke="#D5D8DC" stroke-width="1.5"/>
-    <path d="M 658 92 Q 658 84 666 84 L 824 84 Q 832 84 832 92 L 832 110 L 658 110 Z" fill="#D5D8DC"/>
-    <text x="672" y="101" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700" fill="#1D2024">TRANSAKSI</text>
-    <line x1="658" y1="133" x2="832" y2="133" stroke="#363A40" stroke-width="1"/>
-    <line x1="658" y1="156" x2="832" y2="156" stroke="#363A40" stroke-width="1"/>
-    <line x1="658" y1="179" x2="832" y2="179" stroke="#363A40" stroke-width="1"/>
-    <rect x="790" y="115" width="28" height="14" rx="3" fill="#F4F5F7" class="pk-badge"/>
-    <text x="804" y="125" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="9" font-weight="700" fill="#1D2024">PK</text>
-    <rect x="790" y="138" width="28" height="14" rx="3" fill="none" stroke="#F4F5F7" stroke-width="1.2"/>
-    <text x="804" y="148" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="9" fill="#F4F5F7">FK</text>
-    <text x="672" y="125" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#F4F5F7">id_trx</text>
-    <text x="672" y="148" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#D5D8DC">id_user</text>
-    <text x="672" y="171" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#A0A5AC">tanggal</text>
+    <rect x="658" y="94" width="174" height="118" rx="8" fill="#1E2126" stroke="#8E939B" stroke-width="1.4"/>
+    <path d="M 658 102 Q 658 94 666 94 L 824 94 Q 832 94 832 102 L 832 120 L 658 120 Z" fill="#D2D5DA"/>
+    <text x="672" y="111" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700" fill="#1E2126">TRANSAKSI</text>
+    <line x1="658" y1="143" x2="832" y2="143" stroke="#363A40" stroke-width="1"/>
+    <line x1="658" y1="166" x2="832" y2="166" stroke="#363A40" stroke-width="1"/>
+    <line x1="658" y1="189" x2="832" y2="189" stroke="#363A40" stroke-width="1"/>
+    <rect x="790" y="125" width="28" height="14" rx="3" fill="#D2D5DA" class="pk-badge"/>
+    <text x="804" y="135" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="9" font-weight="700" fill="#1E2126">PK</text>
+    <rect x="790" y="148" width="28" height="14" rx="3" fill="none" stroke="#D2D5DA" stroke-width="1.2"/>
+    <text x="804" y="158" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="9" fill="#D2D5DA">FK</text>
+    <text x="672" y="135" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#F4F5F7">id_trx</text>
+    <text x="672" y="158" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#D2D5DA">id_user</text>
+    <text x="672" y="181" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#A0A5AC">tanggal</text>
   </g>
 </svg>
