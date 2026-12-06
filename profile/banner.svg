@@ -111,7 +111,7 @@
     <text x="348" y="262" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#A0A5AC">discord: ALyXx28</text>
   </g>
 
-  <!-- CONNECTOR 1: PROFILE (1) ---< ROLES (N) -->
+  <!-- CONNECTOR 1: PROFILE (1) to ROLES (N) -->
   <path d="M 564 90 L 594 90 L 594 114 L 624 114" fill="none" stroke="#545860" stroke-width="1.6"/>
   <path d="M 564 90 L 594 90 L 594 114 L 624 114" fill="none" stroke="#D2D5DA" stroke-width="1.6" class="erd-line"/>
   <line x1="572" y1="84" x2="572" y2="96" stroke="#D2D5DA" stroke-width="1.6"/>
@@ -145,7 +145,7 @@
     <text x="636" y="164" font-family="'Consolas', 'Courier New', monospace" font-size="9.5" fill="#F4F5F7">▸ JavaFX App Builder</text>
   </g>
 
-  <!-- CONNECTOR 2: PROFILE (1) ---< PROJECTS (N) -->
+  <!-- CONNECTOR 2: PROFILE (1) to PROJECTS (N) -->
   <path d="M 564 186 L 594 186 L 594 252 L 624 252" fill="none" stroke="#545860" stroke-width="1.6"/>
   <path d="M 564 186 L 594 186 L 594 252 L 624 252" fill="none" stroke="#D2D5DA" stroke-width="1.6" class="erd-line"/>
   <line x1="572" y1="180" x2="572" y2="192" stroke="#D2D5DA" stroke-width="1.6"/>
