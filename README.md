@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="profile/bannesr.svg" alt="ALyXx28, Mahasiswa Sistem Informasi" width="100%" />
+  <img src="profile/banner.svg" alt="ALyXx28, Mahasiswa Sistem Informasi" width="100%" />
 </p>
 
 <h1 align="center">Welcome Creator, I'm ALyXx28 👋</h1>
