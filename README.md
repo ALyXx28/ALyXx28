@@ -71,7 +71,9 @@
 ## 📫 Hubungi Saya
 
 <p align="center">
-  Temukan saya di GitHub: <a href="https://github.com/ALyXx28"><b>github.com/ALyXx28</b></a>
+  <a href="https://github.com/ALyXx28">
+    <img src="profile/contact.svg" alt="Hubungi ALyXx28 di GitHub" width="100%" />
+  </a>
 </p>
 
 <img src="profile/divider.svg" alt="" width="100%" />
