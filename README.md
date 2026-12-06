@@ -9,7 +9,7 @@
   Saya lebih suka memahami <i>kenapa</i> dan <i>bagaimana</i> sesuatu bekerja daripada sekadar menghafal sintaks.
 </p>
 
----
+<img src="profile/divider.svg" alt="" width="100%" />
 
 ## 👨‍💻 Tentang Saya
 
@@ -29,17 +29,17 @@
 
 </details>
 
----
+<img src="profile/divider.svg" alt="" width="100%" />
 
 ## 🗺️ Peta Belajar
 
 | Status | Teknologi |
 | :--- | :--- |
-| 🟢 **Dikuasai** | Java 25, JavaFX 27, Maven, PHP, HTML, CSS, Tailwind CSS, Laravel |
-| 🟡 **Sedang dipelajari** | MySQL dan JDBC |
+| 🟢 **Dikuasai** | Java, Maven, PHP, HTML, CSS, Tailwind CSS, Laravel |
+| 🟡 **Sedang dipelajari** | MySQL dan JDBC, Git dan GitHub |
 | ⚪ **Berikutnya** | Struktur data, algoritma, Linux, JavaScript, API |
 
----
+<img src="profile/divider.svg" alt="" width="100%" />
 
 ## 🛠️ Tech Stack
 
@@ -50,15 +50,15 @@
 
 <p align="center">
   <b>Sedang dipelajari</b><br/><br/>
-  <img src="https://skillicons.dev/icons?i=mysql&perline=1" alt="Teknologi yang sedang dipelajari" />
+  <img src="https://skillicons.dev/icons?i=mysql,git,github&perline=3" alt="Teknologi yang sedang dipelajari" />
 </p>
 
----
+<img src="profile/divider.svg" alt="" width="100%" />
 
 ## 📊 GitHub Stats
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=ALyXx28&background=12307A&border=3A5CB0&stroke=3A5CB0&ring=FFD24A&fire=FFD24A&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=FFD24A&sideLabels=DCE8FF&dates=9DB6EA&dividers=3A5CB0&hide_border=false" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=ALyXx28&background=2B2E33&border=4A4F57&stroke=4A4F57&ring=F4F5F7&fire=F4F5F7&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=F4F5F7&sideLabels=D5D8DC&dates=A0A5AC&dividers=4A4F57&hide_border=false" alt="GitHub Streak" />
 </p>
 
 <p align="center">
@@ -66,7 +66,7 @@
   <img width="48%" src="profile/top-langs.svg" alt="Most Used Languages" />
 </p>
 
----
+<img src="profile/divider.svg" alt="" width="100%" />
 
 ## 📫 Hubungi Saya
 
@@ -74,7 +74,7 @@
   Temukan saya di GitHub: <a href="https://github.com/ALyXx28"><b>github.com/ALyXx28</b></a>
 </p>
 
----
+<img src="profile/divider.svg" alt="" width="100%" />
 
 <p align="center">
   <i>Pahami alasannya dulu, baru hafalkan caranya.</i>
