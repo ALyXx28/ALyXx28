@@ -51,19 +51,19 @@
 
 ## 🚀 Featured Projects
 
+## 🚀 Featured Projects
+
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🏫 <a href="https://github.com/ALyXx28">Sistem Akademik Kampus</a></h3>
+      <h3>🏫 <a href="https://github.com/ALyXx28/Akademik_Kampus">Sistem Akademik Kampus</a></h3>
       <p>Aplikasi desktop manajemen data akademik dengan arsitektur berlapis (Model, DAO, Service, Controller) serta autentikasi pengguna terenkripsi.</p>
       <p><b>Tech:</b> <code>Java</code> • <code>JavaFX</code> • <code>JDBC</code> • <code>MySQL</code> • <code>Maven</code></p>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
-      <h3>💳 <a href="https://github.com/ALyXx28">Modul Pembayaran Helpdesk</a></h3>
-      <p>Simulasi sistem pemrosesan transaksi multi-metode (Transfer Bank, E-Wallet, dan QRIS) menggunakan prinsip pemrograman berorientasi objek (OOP).</p>
-      <p><b>Tech:</b> <code>Java</code> • <code>OOP</code> • <code>Clean Architecture</code></p>
+      <h3>🧾 <a href="https://github.com/ALyXx28/Aplikasi_Pajak">Sistem Administrasi Perpajakan</a></h3>
+      <p>Aplikasi pengelolaan data wajib pajak, objek pajak, penagihan, pembayaran, penerbitan kuitansi, serta pencatatan log aktivitas dengan basis data relasional terstruktur.</p>
+      <p><b>Tech:</b> <code>Java</code> • <code>JavaFX</code> • <code>MySQL</code> • <code>JDBC</code></p>
     </td>
   </tr>
 </table>
