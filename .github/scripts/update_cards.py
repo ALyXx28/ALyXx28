@@ -20,11 +20,13 @@ SERIF = "Georgia, 'Times New Roman', serif"
 GRAYS = ["#F4F5F7", "#D2D5DA", "#B0B4BB", "#8E939B", "#6E737C", "#545860"]
 
 
-def api(path):
+def api(path, extra_headers=None):
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": "profile-cards",
     }
+    if extra_headers:
+        headers.update(extra_headers)
     if TOKEN:
         headers["Authorization"] = "Bearer " + TOKEN
     req = urllib.request.Request("https://api.github.com" + path, headers=headers)
@@ -32,9 +34,9 @@ def api(path):
         return json.load(resp)
 
 
-def safe_count(path):
+def safe_count(path, extra_headers=None):
     try:
-        return api(path).get("total_count", 0)
+        return api(path, extra_headers=extra_headers).get("total_count", 0)
     except Exception:
         return 0
 
@@ -61,8 +63,13 @@ def collect():
             continue
         for name, size in data.items():
             langs[name] = langs.get(name, 0) + size
-    commits = safe_count("/search/commits?q=author:%s&per_page=1" % USER)
+
+    commits = safe_count(
+        "/search/commits?q=author:%s&per_page=1" % USER,
+        extra_headers={"Accept": "application/vnd.github.cloak-preview+json"},
+    )
     prs = safe_count("/search/issues?q=author:%s+type:pr&per_page=1" % USER)
+
     return {
         "stars": stars,
         "commits": commits,
@@ -137,7 +144,7 @@ def langs_svg(d):
             parts.append('<text x="%d" y="%d" font-family="%s" font-size="13" font-weight="600" fill="%s">%s</text>' % (cx + 18, cy, FONT, TEXT, escape(name)))
             parts.append('<text x="%d" y="%d" text-anchor="end" font-family="%s" font-size="13" fill="%s">%.1f%%</text>' % (cx + 165, cy, FONT, MUTED, pct))
     else:
-        parts.append('<text x="28" y="118" font-family="%s" font-size="13" fill="%s">Data bahasa akan muncul setelah workflow pertama selesai.</text>' % (FONT, MUTED))
+        parts.append('<text x="28" y="118" font-family="%s" font-size="13" fill="%s">Belum ada kode di repository publik.</text>' % (FONT, MUTED))
     parts.append("</svg>")
     return "\n".join(parts)
 
