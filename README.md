@@ -79,5 +79,5 @@
 <img src="profile/divider.svg" alt="" width="100%" />
 
 <p align="center">
-  <i>Pahami alasannya dulu, baru hafalkan caranya.</i>
+  <img src="profile/quote.svg" alt="Pahami alasannya dulu, baru hafalkan caranya." width="100%" />
 </p>
