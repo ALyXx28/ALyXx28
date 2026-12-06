@@ -12,6 +12,7 @@ on:
       - ".github/workflows/stats.yml"
       - "profile/stats.svg"
       - "profile/top-langs.svg"
+      - "profile/activity-graph.svg"
 
 permissions:
   contents: write
