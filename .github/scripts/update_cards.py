@@ -8,32 +8,16 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 PLACEHOLDER = os.environ.get("PLACEHOLDER") == "1"
 OUT = os.environ.get("OUT_DIR", "profile")
 
-BG = "#0d1117"
-BORDER = "#1f2a37"
-ACCENT = "#00e5a0"
-TEXT = "#c9d1d9"
-MUTED = "#8b949e"
+BG = "#2B2E33"
+BORDER = "#4A4F57"
+TRACK = "#16181B"
+ACCENT = "#F4F5F7"
+TEXT = "#D5D8DC"
+MUTED = "#A0A5AC"
 FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
+SERIF = "Georgia, 'Times New Roman', serif"
 
-COLORS = {
-    "Java": "#e8a33d",
-    "PHP": "#8892bf",
-    "JavaScript": "#f1e05a",
-    "TypeScript": "#3178c6",
-    "HTML": "#e34c26",
-    "CSS": "#563d7c",
-    "Blade": "#f7523f",
-    "Python": "#3572a5",
-    "Go": "#00add8",
-    "C": "#7a7a7a",
-    "C++": "#f34b7d",
-    "Shell": "#89e051",
-    "Dart": "#00b4ab",
-    "Kotlin": "#a97bff",
-    "Vue": "#41b883",
-    "Svelte": "#ff3e00",
-}
-FALLBACK = ["#00e5a0", "#38bdf8", "#f472b6", "#fbbf24", "#a78bfa", "#fb7185"]
+GRAYS = ["#F4F5F7", "#D2D5DA", "#B0B4BB", "#8E939B", "#6E737C", "#545860"]
 
 
 def api(path):
@@ -102,7 +86,7 @@ def stats_svg(d):
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200">',
         '<rect x="0.5" y="0.5" width="419" height="199" rx="14" fill="%s" stroke="%s"/>' % (BG, BORDER),
-        '<text x="28" y="42" font-family="%s" font-size="18" font-weight="700" fill="%s">%s\'s GitHub Stats</text>' % (FONT, ACCENT, escape(USER)),
+        '<text x="28" y="42" font-family="%s" font-size="19" font-weight="700" fill="#ffffff">%s\'s GitHub Stats</text>' % (SERIF, escape(USER)),
         '<rect x="28" y="52" width="36" height="3" rx="1.5" fill="%s"/>' % ACCENT,
     ]
     y = 88
@@ -112,7 +96,7 @@ def stats_svg(d):
         parts.append('<text x="190" y="%d" font-family="%s" font-size="14" font-weight="700" fill="#ffffff">%s</text>' % (y, FONT, value))
         y += 27
     repos = "-" if d is None else str(d["repos"])
-    parts.append('<circle cx="340" cy="112" r="42" fill="none" stroke="%s" stroke-width="8"/>' % BORDER)
+    parts.append('<circle cx="340" cy="112" r="42" fill="none" stroke="%s" stroke-width="8"/>' % TRACK)
     parts.append('<circle cx="340" cy="112" r="42" fill="none" stroke="%s" stroke-width="8" stroke-linecap="round" stroke-dasharray="190 74" transform="rotate(-90 340 112)"/>' % ACCENT)
     parts.append('<text x="340" y="119" text-anchor="middle" font-family="%s" font-size="22" font-weight="700" fill="#ffffff">%s</text>' % (FONT, repos))
     parts.append('<text x="340" y="172" text-anchor="middle" font-family="%s" font-size="12" fill="%s">Public Repos</text>' % (FONT, MUTED))
@@ -126,14 +110,14 @@ def langs_svg(d):
         total = sum(d["langs"].values())
         ranked = sorted(d["langs"].items(), key=lambda kv: kv[1], reverse=True)[:6]
         for i, (name, size) in enumerate(ranked):
-            items.append((name, size * 100.0 / total, COLORS.get(name, FALLBACK[i % len(FALLBACK)])))
+            items.append((name, size * 100.0 / total, GRAYS[i]))
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200">',
         '<defs><clipPath id="bar"><rect x="28" y="70" width="364" height="10" rx="5"/></clipPath></defs>',
         '<rect x="0.5" y="0.5" width="419" height="199" rx="14" fill="%s" stroke="%s"/>' % (BG, BORDER),
-        '<text x="28" y="42" font-family="%s" font-size="18" font-weight="700" fill="%s">Most Used Languages</text>' % (FONT, ACCENT),
+        '<text x="28" y="42" font-family="%s" font-size="19" font-weight="700" fill="#ffffff">Most Used Languages</text>' % SERIF,
         '<rect x="28" y="52" width="36" height="3" rx="1.5" fill="%s"/>' % ACCENT,
-        '<rect x="28" y="70" width="364" height="10" rx="5" fill="%s"/>' % BORDER,
+        '<rect x="28" y="70" width="364" height="10" rx="5" fill="%s"/>' % TRACK,
     ]
     if items:
         shown = sum(p for _, p, _ in items)
@@ -141,7 +125,7 @@ def langs_svg(d):
         parts.append('<g clip-path="url(#bar)">')
         for name, pct, color in items:
             w = 364.0 * pct / shown
-            parts.append('<rect x="%.2f" y="70" width="%.2f" height="10" fill="%s"/>' % (x, w, color))
+            parts.append('<rect x="%.2f" y="70" width="%.2f" height="10" fill="%s" stroke="%s" stroke-width="1"/>' % (x, w, color, BG))
             x += w
         parts.append("</g>")
         for i, (name, pct, color) in enumerate(items):
