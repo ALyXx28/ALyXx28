@@ -1,29 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="120" viewBox="0 0 860 120">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="130" viewBox="0 0 860 130">
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#363A40" stroke-width="0.8" />
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#363A40" stroke-width="0.8"/>
     </pattern>
   </defs>
 
-  
-  <rect x="0.5" y="0.5" width="859" height="119" rx="14" fill="#2B2E33" stroke="#4A4F57" />
-  <rect x="8" y="8" width="844" height="104" rx="10" fill="url(#grid)" />
+  <style>
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .cursor { animation: blinkCursor 1s infinite; }
+    .erd-accent { animation: pulseLine 2.8s ease-in-out infinite; }
+  </style>
 
-  
-  <circle cx="28" cy="24" r="4" fill="#4A4F57" />
-  <circle cx="42" cy="24" r="4" fill="#6E737C" />
-  <circle cx="56" cy="24" r="4" fill="#A0A5AC" />
+  <!-- Card Background & Grid -->
+  <rect x="0.5" y="0.5" width="859" height="129" rx="14" fill="#2B2E33" stroke="#4A4F57"/>
+  <rect x="8" y="8" width="844" height="114" rx="10" fill="url(#grid)"/>
 
-  
-  <rect x="395" y="26" width="70" height="3" rx="1.5" fill="#F4F5F7" />
+  <!-- Window Dots -->
+  <circle cx="28" cy="24" r="4" fill="#4A4F57"/>
+  <circle cx="42" cy="24" r="4" fill="#6E737C"/>
+  <circle cx="56" cy="24" r="4" fill="#A0A5AC"/>
 
-  
-  <text x="430" y="65" text-anchor="middle" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="19" font-style="italic" fill="#F4F5F7">
+  <!-- Left ERD Crow's Foot Decoration -->
+  <g stroke="#8E939B" stroke-width="1.6" fill="none" class="erd-accent">
+    <line x1="36" y1="68" x2="115" y2="68"/>
+    <line x1="46" y1="60" x2="46" y2="76"/>
+    <line x1="54" y1="60" x2="54" y2="76"/>
+    <polyline points="115,60 100,68 115,76"/>
+  </g>
+
+  <!-- Right ERD Crow's Foot Decoration -->
+  <g stroke="#8E939B" stroke-width="1.6" fill="none" class="erd-accent">
+    <line x1="745" y1="68" x2="824" y2="68"/>
+    <polyline points="745,60 760,68 745,76"/>
+    <line x1="806" y1="60" x2="806" y2="76"/>
+    <line x1="814" y1="60" x2="814" y2="76"/>
+  </g>
+
+  <!-- Center Accent & Quote -->
+  <rect x="395" y="24" width="70" height="3" rx="1.5" fill="#F4F5F7"/>
+  <text x="430" y="65" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-style="italic" fill="#F4F5F7">
     “Pahami alasannya dulu, baru hafalkan caranya.”
   </text>
 
-  
-  <text x="430" y="90" text-anchor="middle" font-family="&#39;Segoe UI&#39;, Ubuntu, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="2.5" fill="#A0A5AC">
-    SYSTEM.OUT.PRINTLN("FIRST PRINCIPLES");
+  <!-- Terminal Subtitle + Inline Blinking Cursor -->
+  <text x="430" y="96" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="600" letter-spacing="1.2" fill="#A0A5AC">
+    &gt; System.out.println("First Principles"); <tspan fill="#F4F5F7" class="cursor">█</tspan>
   </text>
 </svg>

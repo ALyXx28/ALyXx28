@@ -1,54 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="830" height="300" viewBox="0 0 830 300" xmlns:c2pa="http://c2pa.org/manifest">
-<title>ALyXx28</title>
-<defs>
-<clipPath id="r"><rect width="830" height="300" rx="14"/></clipPath>
-<linearGradient id="bgfill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34383E"/><stop offset="1" stop-color="#222529"/></linearGradient>
-<pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#D5D8DC" stroke-opacity="0.07"/></pattern>
-<pattern id="g2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#D5D8DC" stroke-opacity="0.14"/></pattern>
-</defs>
-<g clip-path="url(#r)">
-<rect width="830" height="300" fill="url(#bgfill)"/>
-<rect width="830" height="300" fill="url(#g1)"/>
-<rect width="830" height="300" fill="url(#g2)"/>
-</g>
-<rect x="10.5" y="10.5" width="809" height="279" rx="8" fill="none" stroke="#D5D8DC" stroke-opacity="0.35"/>
-<text x="44" y="142" font-family="Georgia,'Times New Roman',serif" font-size="60" font-weight="700" letter-spacing="-1" fill="#ffffff">ALyXx28</text>
-<rect x="46" y="156" width="112" height="6" rx="3" fill="#F4F5F7"/>
-<text x="44" y="198" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="600" fill="#ffffff">Mahasiswa Sistem Informasi</text>
-<text x="44" y="226" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#D5D8DC">Belajar membangun aplikasi nyata dengan Java.</text>
-<rect x="376" y="62" width="200" height="134" rx="6" fill="#1F2125" stroke="#D5D8DC" stroke-width="1.5"/>
-<path d="M376 92 V68 Q376 62 382 62 H570 Q576 62 576 68 V92 Z" fill="#D5D8DC"/>
-<text x="388" y="82" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#16181B">ALyXx28</text>
-<text x="388" y="109" font-family="'Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12.5" fill="#D5D8DC">id</text>
-<rect x="456" y="97" width="26" height="16" rx="3" fill="#F4F5F7"/>
-<text x="469" y="108" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="700" fill="#16181B">PK</text>
-<path d="M377 118 H575" stroke="#D5D8DC" stroke-opacity="0.25"/>
-<text x="388" y="135" font-family="'Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12.5" fill="#D5D8DC">jurusan</text>
-<text x="456" y="135" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#ffffff">Sistem Informasi</text>
-<path d="M377 144 H575" stroke="#D5D8DC" stroke-opacity="0.25"/>
-<text x="388" y="161" font-family="'Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12.5" fill="#D5D8DC">fokus</text>
-<text x="456" y="161" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#F4F5F7">Java</text>
-<path d="M377 170 H575" stroke="#D5D8DC" stroke-opacity="0.25"/>
-<text x="388" y="187" font-family="'Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12.5" fill="#D5D8DC">tujuan</text>
-<text x="456" y="187" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#ffffff">Developer</text>
-<rect x="640" y="96" width="170" height="134" rx="6" fill="#1F2125" stroke="#D5D8DC" stroke-width="1.5"/>
-<path d="M640 126 V102 Q640 96 646 96 H804 Q810 96 810 102 V126 Z" fill="#D5D8DC"/>
-<text x="652" y="116" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#16181B">proyek</text>
-<text x="652" y="143" font-family="'Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12.5" fill="#D5D8DC">id</text>
-<rect x="732" y="131" width="26" height="16" rx="3" fill="#F4F5F7"/>
-<text x="745" y="142" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="700" fill="#16181B">PK</text>
-<path d="M641 152 H809" stroke="#D5D8DC" stroke-opacity="0.25"/>
-<text x="652" y="169" font-family="'Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12.5" fill="#D5D8DC">pemilik</text>
-<rect x="732" y="157" width="26" height="16" rx="3" fill="none" stroke="#F4F5F7" stroke-width="1.5"/>
-<text x="745" y="168" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="700" fill="#F4F5F7">FK</text>
-<path d="M641 178 H809" stroke="#D5D8DC" stroke-opacity="0.25"/>
-<text x="652" y="195" font-family="'Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12.5" fill="#D5D8DC">framework</text>
-<text x="732" y="195" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#ffffff">JavaFX</text>
-<path d="M641 204 H809" stroke="#D5D8DC" stroke-opacity="0.25"/>
-<text x="652" y="221" font-family="'Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12.5" fill="#D5D8DC">database</text>
-<text x="732" y="221" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#ffffff">MySQL</text>
-<path d="M576 105 H607 V165 H640" fill="none" stroke="#F4F5F7" stroke-width="1.8" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="100;100;0" keyTimes="0;0.3;1" dur="2.2s" fill="freeze"/></path>
-<path d="M583 98 V112" stroke="#F4F5F7" stroke-width="1.8"/>
-<g stroke="#F4F5F7" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M624 165 L640 155"/><path d="M624 165 L640 175"/><path d="M624 165 H640"/><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.8;1" dur="2.2s" fill="freeze"/></g>
-<text x="607" y="86" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11" font-style="italic" fill="#A0A5AC">membuat</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphOTM5MTQ3Mi0xZTk5LTQyODgtODJhNy1iNDA3MWUzODU4ODkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBQP7+d1VA3EEepQEueOycEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5YjM2MGVkYy0wM2E0LTRkNzItYWZlMC03NzM1YTdiZjMzMzRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoxHdSuXFS9+yscWSVvhqO5gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggN7ksLNH3wCghua9/BkH1wMbczbZ1mH4Z14qEF4ik3cakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPhEtaqtR4SWCpZGNMj965YAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGGFlCc++CJPIaXAqWk64+fwwknCgAa5i0BmJ1OTT7FRZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRbFZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE5MzkxNDcyLTFlOTktNDI4OC04MmE3LWI0MDcxZTM4NTg4OS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFkZmRiOWVjLWQ0NTctNGExYy05NzEzLWRjNjA3ZWFjZTU3MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA3uSws0ffAKCG5r38GQfXAxtzNtnWYfhnXioQXiKTdxqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgguABC0RcTABhSmc9dS8VAVt8xcPCfCY8+3u3f7W9IJOeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggtxIC3oPQs5Cptso4LVNCv0sNv0xW8SaBMOfgjrRkbnV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAXOR37INHZTOuvO84kcl2xN3ND8s9iDCHbjHsixemlKgPqfxlRbmmgQdKrpyiyJdoje9Z7EEA6aTzllaqgNgKg=</c2pa:manifest></metadata></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="260" viewBox="0 0 860 260">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#363A40" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <style>
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+    @keyframes pulseKey {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .erd-line {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1.2s linear infinite;
+    }
+    .pk-badge { animation: pulseKey 2.4s ease-in-out infinite; }
+    .table-left { animation: cardFloat 4.5s ease-in-out infinite; }
+    .table-right { animation: cardFloat 4.5s ease-in-out 1.2s infinite; }
+  </style>
+
+  <!-- Background & Blueprint Grid -->
+  <rect x="0.5" y="0.5" width="859" height="259" rx="14" fill="#2B2E33" stroke="#4A4F57"/>
+  <rect x="10" y="10" width="840" height="240" rx="10" fill="url(#grid)" stroke="#3D4249" stroke-width="0.8"/>
+
+  <!-- Left Content -->
+  <text x="44" y="86" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#FFFFFF">
+    ALyXx28
+  </text>
+  <text x="44" y="114" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4" fill="#D5D8DC">
+    SISTEM INFORMASI • JAVA &amp; DATABASE
+  </text>
+
+  <!-- White Accent Bar -->
+  <rect x="44" y="132" width="110" height="4" rx="2" fill="#F4F5F7"/>
+
+  <text x="44" y="168" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="13" fill="#A0A5AC">
+    &gt; Building structured backend &amp; relational schemas
+  </text>
+  <text x="44" y="192" font-family="'Consolas', 'Courier New', monospace" font-size="12" fill="#8E939B">
+    [1NF → 2NF → 3NF] • Clean Architecture
+  </text>
+
+  <!-- Right ERD Illustration -->
+  <!-- Entity 1 (Left Table) -->
+  <g class="table-left">
+    <rect x="394" y="52" width="196" height="118" rx="8" fill="#1D2024" stroke="#D5D8DC" stroke-width="1.5"/>
+    <path d="M 394 60 Q 394 52 402 52 L 582 52 Q 590 52 590 60 L 590 78 L 394 78 Z" fill="#D5D8DC"/>
+    <text x="408" y="69" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700" fill="#1D2024">PENGGUNA</text>
+    <line x1="394" y1="101" x2="590" y2="101" stroke="#363A40" stroke-width="1"/>
+    <line x1="394" y1="124" x2="590" y2="124" stroke="#363A40" stroke-width="1"/>
+    <line x1="394" y1="147" x2="590" y2="147" stroke="#363A40" stroke-width="1"/>
+    <rect x="548" y="83" width="28" height="14" rx="3" fill="#F4F5F7" class="pk-badge"/>
+    <text x="562" y="93" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="9" font-weight="700" fill="#1D2024">PK</text>
+    <text x="408" y="93" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#F4F5F7">id_user</text>
+    <text x="408" y="116" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#A0A5AC">username</text>
+    <text x="408" y="139" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#A0A5AC">role_akses</text>
+  </g>
+
+  <!-- Animated Relationship Connector (One-to-Many) -->
+  <path d="M 590 90 L 624 90 L 624 143 L 658 143" fill="none" stroke="#545860" stroke-width="1.8"/>
+  <path d="M 590 90 L 624 90 L 624 143 L 658 143" fill="none" stroke="#F4F5F7" stroke-width="1.8" class="erd-line"/>
+  <!-- One Symbol -->
+  <line x1="598" y1="83" x2="598" y2="97" stroke="#F4F5F7" stroke-width="1.8"/>
+  <!-- Crow's Foot Symbol -->
+  <polyline points="658,135 642,143 658,151" fill="none" stroke="#F4F5F7" stroke-width="1.8"/>
+  <!-- Moving Data Packet Dot (Direct Path) -->
+  <circle r="3.5" fill="#FFFFFF">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 590 90 L 624 90 L 624 143 L 658 143"/>
+  </circle>
+
+  <!-- Entity 2 (Right Table) -->
+  <g class="table-right">
+    <rect x="658" y="84" width="174" height="118" rx="8" fill="#1D2024" stroke="#D5D8DC" stroke-width="1.5"/>
+    <path d="M 658 92 Q 658 84 666 84 L 824 84 Q 832 84 832 92 L 832 110 L 658 110 Z" fill="#D5D8DC"/>
+    <text x="672" y="101" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700" fill="#1D2024">TRANSAKSI</text>
+    <line x1="658" y1="133" x2="832" y2="133" stroke="#363A40" stroke-width="1"/>
+    <line x1="658" y1="156" x2="832" y2="156" stroke="#363A40" stroke-width="1"/>
+    <line x1="658" y1="179" x2="832" y2="179" stroke="#363A40" stroke-width="1"/>
+    <rect x="790" y="115" width="28" height="14" rx="3" fill="#F4F5F7" class="pk-badge"/>
+    <text x="804" y="125" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="9" font-weight="700" fill="#1D2024">PK</text>
+    <rect x="790" y="138" width="28" height="14" rx="3" fill="none" stroke="#F4F5F7" stroke-width="1.2"/>
+    <text x="804" y="148" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="9" fill="#F4F5F7">FK</text>
+    <text x="672" y="125" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#F4F5F7">id_trx</text>
+    <text x="672" y="148" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#D5D8DC">id_user</text>
+    <text x="672" y="171" font-family="'Consolas', 'Courier New', monospace" font-size="10" fill="#A0A5AC">tanggal</text>
+  </g>
+</svg>

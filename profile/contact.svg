@@ -1,32 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="830" height="200" viewBox="0 0 830 200">
-<title>Hubungi ALyXx28 di GitHub</title>
-<defs>
-<clipPath id="r"><rect width="830" height="200" rx="14"/></clipPath>
-<linearGradient id="bgfill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34383E"/><stop offset="1" stop-color="#222529"/></linearGradient>
-<pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#D5D8DC" stroke-opacity="0.07"/></pattern>
-<pattern id="g2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#D5D8DC" stroke-opacity="0.14"/></pattern>
-</defs>
-<g clip-path="url(#r)">
-<rect width="830" height="200" fill="url(#bgfill)"/>
-<rect width="830" height="200" fill="url(#g1)"/>
-<rect width="830" height="200" fill="url(#g2)"/>
-</g>
-<rect x="10.5" y="10.5" width="809" height="179" rx="8" fill="none" stroke="#D5D8DC" stroke-opacity="0.35"/>
-<rect x="44" y="36" width="330" height="108" rx="6" fill="#1F2125" stroke="#D5D8DC" stroke-width="1.5"/>
-<path d="M44 66 V42 Q44 36 50 36 H368 Q374 36 374 42 V66 Z" fill="#D5D8DC"/>
-<text x="56" y="56" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#16181B">kontak</text>
-<text x="56" y="83" font-family="'Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12.5" fill="#D5D8DC">platform</text>
-<text x="140" y="83" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#ffffff">GitHub</text>
-<path d="M45 92 H373" stroke="#D5D8DC" stroke-opacity="0.25"/>
-<text x="56" y="109" font-family="'Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12.5" fill="#D5D8DC">username</text>
-<text x="140" y="109" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#ffffff">ALyXx28</text>
-<path d="M45 118 H373" stroke="#D5D8DC" stroke-opacity="0.25"/>
-<text x="56" y="135" font-family="'Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12.5" fill="#D5D8DC">tautan</text>
-<text x="140" y="135" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff">github.com/ALyXx28</text>
-<path d="M140 140 H268" stroke="#F4F5F7" stroke-width="1.5"/>
-<text x="430" y="68" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" letter-spacing="-0.5" fill="#ffffff">Mau berdiskusi</text>
-<text x="430" y="100" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" letter-spacing="-0.5" fill="#ffffff">atau berkolaborasi?</text>
-<text x="430" y="126" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#D5D8DC">Mulai dari profil GitHub saya.</text>
-<rect x="430" y="140" width="168" height="36" rx="8" fill="#F4F5F7"/>
-<text x="514" y="163" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#16181B">Kunjungi profil</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="190" viewBox="0 0 860 190">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#363A40" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <style>
+    @keyframes arrowSlide {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(4px); }
+    }
+    @keyframes statusBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .arrow-icon { animation: arrowSlide 1.6s ease-in-out infinite; }
+    .online-dot { animation: statusBlink 2s ease-in-out infinite; }
+  </style>
+
+  <!-- Outer Card & Inner Grid -->
+  <rect x="0.5" y="0.5" width="859" height="189" rx="14" fill="#2B2E33" stroke="#4A4F57"/>
+  <rect x="10" y="10" width="840" height="170" rx="10" fill="url(#grid)" stroke="#3D4249" stroke-width="0.8"/>
+
+  <!-- Left Entity Card -->
+  <rect x="38" y="34" width="330" height="122" rx="8" fill="#1D2024" stroke="#D5D8DC" stroke-width="1.5"/>
+  <path d="M 38 42 Q 38 34 46 34 L 360 34 Q 368 34 368 42 L 368 62 L 38 62 Z" fill="#D5D8DC"/>
+  <text x="54" y="52" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700" fill="#1D2024">CONTACT_ENDPOINT</text>
+  <circle cx="350" cy="48" r="4.5" fill="#2B2E33" class="online-dot"/>
+
+  <line x1="38" y1="87" x2="368" y2="87" stroke="#363A40" stroke-width="1"/>
+  <line x1="38" y1="112" x2="368" y2="112" stroke="#363A40" stroke-width="1"/>
+  <line x1="38" y1="137" x2="368" y2="137" stroke="#363A40" stroke-width="1"/>
+
+  <text x="54" y="79" font-family="'Consolas', 'Courier New', monospace" font-size="11" fill="#A0A5AC">github :</text>
+  <text x="118" y="79" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700" fill="#F4F5F7">@ALyXx28</text>
+
+  <text x="54" y="104" font-family="'Consolas', 'Courier New', monospace" font-size="11" fill="#A0A5AC">focus  :</text>
+  <text x="118" y="104" font-family="'Consolas', 'Courier New', monospace" font-size="11" fill="#D5D8DC">Java • Backend • MySQL</text>
+
+  <text x="54" y="129" font-family="'Consolas', 'Courier New', monospace" font-size="11" fill="#A0A5AC">status :</text>
+  <text x="118" y="129" font-family="'Consolas', 'Courier New', monospace" font-size="11" fill="#F4F5F7">Open to Collaborate</text>
+
+  <!-- Right Heading & CTA Button -->
+  <text x="404" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#FFFFFF">
+    Tertarik Berdiskusi atau Kolaborasi?
+  </text>
+  <text x="404" y="92" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="13" fill="#A0A5AC">
+    Terbuka untuk diskusi proyek Java, arsitektur sistem,
+  </text>
+  <text x="404" y="110" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="13" fill="#A0A5AC">
+    dan perancangan basis data relasional.
+  </text>
+
+  <!-- White Pill Button -->
+  <rect x="404" y="128" width="176" height="36" rx="8" fill="#F4F5F7"/>
+  <text x="480" y="151" text-anchor="middle" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="13" font-weight="700" fill="#1D2024">
+    Kunjungi GitHub
+  </text>
+  <text x="552" y="151" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="14" font-weight="700" fill="#1D2024" class="arrow-icon">
+    →
+  </text>
 </svg>
