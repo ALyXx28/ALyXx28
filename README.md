@@ -30,7 +30,7 @@
       <b>🎓 Tentang Saya</b>
       <ul>
         <li>Mahasiswa S1 <b>Sistem Informasi</b></li>
-        <li><b>STMIK<b> Catur Sakti Kendari "Sekolah Tinggi Manajemen Informatika dan Komputer Catur Sakti"<li>
+        <li><b>STMIK</b>b> Catur Sakti Kendari "Sekolah Tinggi Manajemen Informatika dan Komputer Catur Sakti"<li>
         <li>Fokus pada arsitektur backend, struktur data, algoritma, dan basis data relasional</li>
         <li>Mendalami perancangan skema database (ERD, normalisasi 1NF–3NF) dan integrasi JDBC</li>
         <li>Tujuan: menjadi <i>software developer</i> yang teliti, jujur, dan terus bertumbuh</li>
