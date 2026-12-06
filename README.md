@@ -41,8 +41,8 @@ Mahasiswa **Sistem Informasi** yang sedang belajar membangun aplikasi nyata deng
 </p>
 
 <p align="center">
-  <img height="200" src="profile/stats.svg" alt="GitHub Stats" />
-  <img height="200" src="profile/top-langs.svg" alt="Most Used Languages" />
+  <img width="48%" src="profile/stats.svg" alt="GitHub Stats" />
+  <img width="48%" src="profile/top-langs.svg" alt="Most Used Languages" />
 </p>
 
 ---
