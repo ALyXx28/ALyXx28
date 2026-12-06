@@ -1,15 +1,19 @@
-# Hai, saya Al 👋
+<h1 align="center">Welcome Creator, I'm <a href="https://github.com/ALyXx28">ALyXx28</a> 👋</h1>
 
 Mahasiswa **Sistem Informasi** yang sedang belajar membangun aplikasi nyata dengan **Java**. Saya lebih suka memahami *kenapa* dan *bagaimana* sesuatu bekerja daripada sekadar menghafal sintaks.
 
-## Tentang Saya
+---
+
+## 👨‍💻 Tentang Saya
 
 - 🎓 Mahasiswa S1 Sistem Informasi
 - 💻 Fokus belajar: pemrograman, algoritma, struktur data, basis data, dan pengembangan perangkat lunak
 - 🎯 Tujuan: menjadi software developer yang kompeten, jujur, dan terus belajar
 - 🌱 Sedang mendalami Java, JavaFX, dan MySQL lewat praktikum dan proyek kuliah
 
-## Yang Sedang Saya Pelajari
+---
+
+## 📚 Yang Sedang Saya Pelajari
 
 | Bidang | Topik |
 | --- | --- |
@@ -20,36 +24,30 @@ Mahasiswa **Sistem Informasi** yang sedang belajar membangun aplikasi nyata deng
 | Tools | Git dan GitHub, Linux |
 | Berikutnya | Struktur data, algoritma, JavaScript, API |
 
-## Tech Stack
+---
 
-### Bahasa dan Markup
+## 🛠️ Tech Stack
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=php,laravel,html,css,tailwind,java,maven,mysql,git,github&perline=10" alt="Tech Stack" />
+</p>
 
-### Framework dan Library
+---
 
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![JavaFX](https://img.shields.io/badge/JavaFX-007396?style=for-the-badge&logo=java&logoColor=white)
+## 📊 GitHub Stats
 
-### Tools dan Basis Data
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=ALyXx28&theme=dark&hide_border=true" alt="GitHub Streak" />
+</p>
 
-![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+<p align="center">
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=ALyXx28&show_icons=true&theme=radical&hide_border=true" alt="GitHub Stats" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ALyXx28&layout=compact&theme=radical&hide_border=true" alt="Most Used Languages" />
+</p>
 
-## Cara Saya Belajar
+---
 
-- Memahami konsep dulu, baru menulis kode
-- Mencari akar masalah dari setiap error, bukan hanya memperbaikinya
-- Membandingkan beberapa pendekatan dan memilih yang paling cocok
-- Membangun proyek nyata untuk mengasah kemampuan
-
-## Hubungi Saya
+## 📫 Hubungi Saya
 
 - GitHub: [@ALyXx28](https://github.com/ALyXx28)
 
