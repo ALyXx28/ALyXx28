@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="110" viewBox="0 0 860 110">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#363A40" stroke-width="0.8" />
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="109" rx="14" fill="#2B2E33" stroke="#4A4F57" />
+  <rect x="8" y="8" width="844" height="94" rx="10" fill="url(#grid)" />
+  <rect x="395" y="22" width="70" height="3" rx="1.5" fill="#F4F5F7" />
+  <text x="430" y="60" text-anchor="middle" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="18" font-style="italic" fill="#F4F5F7">
+    “Pahami alasannya dulu, baru hafalkan caranya.”
+  </text>
+  <text x="430" y="84" text-anchor="middle" font-family="&#39;Segoe UI&#39;, Ubuntu, Arial, sans-serif" font-size="11" letter-spacing="2" fill="#A0A5AC">
+    — PRINCIPLE OF LEARNING —
+  </text>
+</svg>
