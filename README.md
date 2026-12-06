@@ -54,22 +54,12 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>📦 <a href="https://github.com/ALyXx28">Sistem Manajemen Gudang Mini</a></h3>
-      <p>Aplikasi manajemen inventaris barang berbasis konsol yang mengimplementasikan struktur data <code>HashMap</code>, <code>Queue</code>, <code>Stack</code>, serta algoritma <i>Linear & Binary Search</i>.</p>
-      <p><b>Tech:</b> <code>Java</code> • <code>Data Structures</code> • <code>Algorithms</code></p>
-    </td>
-    <td width="50%" valign="top">
       <h3>🏫 <a href="https://github.com/ALyXx28">Sistem Akademik Kampus</a></h3>
       <p>Aplikasi desktop manajemen data akademik dengan arsitektur berlapis (Model, DAO, Service, Controller) serta autentikasi pengguna terenkripsi.</p>
       <p><b>Tech:</b> <code>Java</code> • <code>JavaFX</code> • <code>JDBC</code> • <code>MySQL</code> • <code>Maven</code></p>
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <h3>🗄️ <a href="https://github.com/ALyXx28">Database Desain & ERD PBF / Marketplace</a></h3>
-      <p>Perancangan skema basis data relasional skala menengah (15–19 entitas) lengkap dengan aturan bisnis, kamus data, dan normalisasi hingga 3NF.</p>
-      <p><b>Tech:</b> <code>MySQL</code> • <code>ERD</code> • <code>Normalization</code> • <code>SQL</code></p>
-    </td>
     <td width="50%" valign="top">
       <h3>💳 <a href="https://github.com/ALyXx28">Modul Pembayaran Helpdesk</a></h3>
       <p>Simulasi sistem pemrosesan transaksi multi-metode (Transfer Bank, E-Wallet, dan QRIS) menggunakan prinsip pemrograman berorientasi objek (OOP).</p>
