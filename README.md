@@ -36,7 +36,7 @@
 | Status | Teknologi |
 | :--- | :--- |
 | 🟢 **Dikuasai** | Java, Maven, PHP, HTML, CSS, Tailwind CSS, Laravel |
-| 🟡 **Sedang dipelajari** | MySQL dan JDBC, Git dan GitHub |
+| 🟡 **Sedang dipelajari** | MySQL dan JDBC, Git dan GitHub, Python, Rust, Vue |
 | ⚪ **Berikutnya** | Struktur data, algoritma, Linux, JavaScript, API |
 
 <img src="profile/divider.svg" alt="" width="100%" />
@@ -50,7 +50,7 @@
 
 <p align="center">
   <b>Sedang dipelajari</b><br/><br/>
-  <img src="https://skillicons.dev/icons?i=mysql,git,github&perline=3" alt="Teknologi yang sedang dipelajari" />
+  <img src="https://skillicons.dev/icons?i=mysql,git,github,python,rust,vue&perline=6" alt="Teknologi yang sedang dipelajari" />
 </p>
 
 <img src="profile/divider.svg" alt="" width="100%" />
