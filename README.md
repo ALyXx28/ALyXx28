@@ -94,7 +94,7 @@
 </p>
 
 <p align="center">
-  <img width="97%" src="https://github-readme-activity-graph.vercel.app/graph?username=ALyXx28&bg_color=2B2E33&color=D5D8DC&line=F4F5F7&point=FFFFFF&area=true&area_color=4A4F57&hide_border=false&border_color=4A4F57&custom_title=Contribution%20Activity%20Graph" alt="Contribution Graph" />
+  <img width="97%" src="profile/activity-graph.svg" alt="Contribution Graph" />
 </p>
 
 <img src="profile/divider.svg" alt="" width="100%" />
