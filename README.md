@@ -141,10 +141,25 @@
 </p>
 
 <p align="center">
+  <img src="profile/contact.svg" alt="Hubungi ALyXx28 di GitHub, Instagram, TikTok & Discord" width="100%" />
+</p>
+
+<p align="center">
   <a href="https://github.com/ALyXx28">
-    <img src="profile/contact.svg" alt="Hubungi ALyXx28 di GitHub" width="100%" />
+    <img src="https://img.shields.io/badge/GitHub-@ALyXx28-2B2E33?style=for-the-badge&logo=github&logoColor=D2D5DA" alt="GitHub ALyXx28" />
+  </a>
+  <a href="https://www.instagram.com/alfdjriyy__?cnvx=eWU2emlidzBsNGpw">
+    <img src="https://img.shields.io/badge/Instagram-@alfdjriyy____-2B2E33?style=for-the-badge&logo=instagram&logoColor=D2D5DA" alt="Instagram alfdjriyy__" />
+  </a>
+  <a href="https://www.tiktok.com/@alyxx28_">
+    <img src="https://img.shields.io/badge/TikTok-@alyxx28__-2B2E33?style=for-the-badge&logo=tiktok&logoColor=D2D5DA" alt="TikTok alyxx28_" />
+  </a>
+  <a href="https://discord.com/users/1116150319219482758">
+    <img src="https://img.shields.io/badge/Discord-ALyXx28-2B2E33?style=for-the-badge&logo=discord&logoColor=D2D5DA" alt="Discord ALyXx28" />
   </a>
 </p>
+
+<br/>
 
 <p align="center">
   <img src="profile/quote.svg" alt="Pahami alasannya dulu, baru hafalkan caranya." width="100%" />
