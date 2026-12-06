@@ -6,14 +6,14 @@
 
 <p align="center">
   <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=Segoe+UI&weight=600&size=16&duration=3000&pause=1000&color=D5D8DC&center=true&vCenter=true&width=600&lines=Mahasiswa+S1+Sistem+Informasi;Backend+%26+Relational+Database+Enthusiast;Java+%E2%80%A2+JavaFX+%E2%80%A2+MySQL+%E2%80%A2+Maven;First-Principles+Learner" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=Consolas&weight=600&size=15&duration=3000&pause=1000&color=D2D5DA&center=true&vCenter=true&width=620&lines=Mahasiswa+S1+Sistem+Informasi;Backend+%26+Relational+Database+Enthusiast;Java+%E2%80%A2+JavaFX+%E2%80%A2+MySQL+%E2%80%A2+Maven;First-Principles+Learner" alt="Typing SVG" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ALyXx28"><img src="https://img.shields.io/badge/GitHub-ALyXx28-2B2E33?style=for-the-badge&logo=github&logoColor=F4F5F7" alt="GitHub" /></a>
-  <img src="https://img.shields.io/badge/Focus-Backend_%26_Database-2B2E33?style=for-the-badge&logo=databricks&logoColor=F4F5F7" alt="Focus" />
-  <img src="https://img.shields.io/badge/Status-Open_to_Collaborate-F4F5F7?style=for-the-badge&logoColor=2B2E33" alt="Status" />
+  <a href="https://github.com/ALyXx28"><img src="https://img.shields.io/badge/GitHub-ALyXx28-2B2E33?style=for-the-badge&logo=github&logoColor=D2D5DA" alt="GitHub" /></a>
+  <img src="https://img.shields.io/badge/Focus-Backend_%26_Database-2B2E33?style=for-the-badge&logo=databricks&logoColor=D2D5DA" alt="Focus" />
+  <img src="https://img.shields.io/badge/Status-Open_to_Collaborate-D2D5DA?style=for-the-badge&logoColor=1E2126" alt="Status" />
 </p>
 
 <p align="center">
@@ -22,7 +22,9 @@
 
 <img src="profile/divider.svg" alt="" width="100%" />
 
-## 👨‍💻 Profil & Filosofi Belajar
+<p align="center">
+  <img src="profile/title-about.svg" alt="Profil & Filosofi Belajar" width="100%" />
+</p>
 
 <table>
   <tr>
@@ -30,7 +32,6 @@
       <b>🎓 Tentang Saya</b>
       <ul>
         <li>Mahasiswa S1 <b>Sistem Informasi</b></li>
-        <li><b>STMIK Catur Sakti Kendari</b> "Sekolah Tinggi Manajemen Informatika dan Komputer"</li>
         <li>Fokus pada arsitektur backend, struktur data, algoritma, dan basis data relasional</li>
         <li>Mendalami perancangan skema database (ERD, normalisasi 1NF–3NF) dan integrasi JDBC</li>
         <li>Tujuan: menjadi <i>software developer</i> yang teliti, jujur, dan terus bertumbuh</li>
@@ -50,7 +51,9 @@
 
 <img src="profile/divider.svg" alt="" width="100%" />
 
-## 🚀 Featured Projects
+<p align="center">
+  <img src="profile/title-projects.svg" alt="Featured Projects" width="100%" />
+</p>
 
 <table>
   <tr>
@@ -69,7 +72,9 @@
 
 <img src="profile/divider.svg" alt="" width="100%" />
 
-## 🛠️ Tech Stack & Roadmap
+<p align="center">
+  <img src="profile/title-stack.svg" alt="Tech Stack & Roadmap" width="100%" />
+</p>
 
 <p align="center">
   <b>Core & Dikuasai</b><br/><br/>
@@ -83,10 +88,12 @@
 
 <img src="profile/divider.svg" alt="" width="100%" />
 
-## 📊 GitHub Stats
+<p align="center">
+  <img src="profile/title-stats.svg" alt="GitHub Stats & Activity" width="100%" />
+</p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=ALyXx28&background=2B2E33&border=4A4F57&stroke=4A4F57&ring=F4F5F7&fire=F4F5F7&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=F4F5F7&sideLabels=D5D8DC&dates=A0A5AC&dividers=4A4F57&hide_border=false" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=ALyXx28&background=2B2E33&border=4A4F57&stroke=4A4F57&ring=D2D5DA&fire=D2D5DA&currStreakNum=F4F5F7&sideNums=F4F5F7&currStreakLabel=D2D5DA&sideLabels=A0A5AC&dates=8E939B&dividers=4A4F57&hide_border=false" alt="GitHub Streak" />
 </p>
 
 <p align="center">
@@ -100,7 +107,9 @@
 
 <img src="profile/divider.svg" alt="" width="100%" />
 
-## 📫 Hubungi Saya
+<p align="center">
+  <img src="profile/title-contact.svg" alt="Hubungi Saya" width="100%" />
+</p>
 
 <p align="center">
   <a href="https://github.com/ALyXx28">
