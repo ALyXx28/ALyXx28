@@ -72,7 +72,7 @@
 
 <p align="center">
   <b>Core & Dikuasai</b><br/><br/>
-  <img src="https://skillicons.dev/icons?i=java,maven,mysql,php,laravel,html,css,tailwind&perline=8" alt="Core Stack" />
+  <img src="https://skillicons.dev/icons?i=java,maven,mysql,php,laravel,html,css,tailwind,vscode,ubuntu&perline=10" alt="Core Stack" />
 </p>
 
 <p align="center">
