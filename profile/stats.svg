@@ -31,13 +31,13 @@
 <text x="200" y="88" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">2</text>
 <circle cx="32" cy="110" r="3.5" fill="#F4F5F7"/>
 <text x="44" y="115" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#A0A5AC">Total Commits</text>
-<text x="200" y="115" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">92</text>
+<text x="200" y="115" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">100</text>
 <circle cx="32" cy="137" r="3.5" fill="#F4F5F7"/>
 <text x="44" y="142" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#A0A5AC">Total PRs</text>
 <text x="200" y="142" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">0</text>
 <circle cx="32" cy="164" r="3.5" fill="#F4F5F7"/>
 <text x="44" y="169" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#A0A5AC">Followers</text>
-<text x="200" y="169" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text x="200" y="169" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">2</text>
 <circle cx="336" cy="112" r="42" fill="none" stroke="#16181B" stroke-width="8"/>
 <circle cx="336" cy="112" r="42" fill="none" stroke="#F4F5F7" stroke-width="8" stroke-linecap="round" class="ring-progress" transform="rotate(-90 336 112)"/>
 <text x="336" y="119" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">11</text>
