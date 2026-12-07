@@ -101,7 +101,9 @@
 
 <p align="center">
   <code>[ CORE &amp; DIKUASAI ]</code><br/><br/>
-  <img src="https://skillicons.dev/icons?i=java,maven,mysql,php,laravel,html,css,tailwind,vscode,ubuntu&perline=10" alt="Core Stack" />
+  <img src="https://skillicons.dev/icons?i=java,maven,mysql,php,laravel,html,css,tailwind,vscode,ubuntu&perline=10" alt="Core Stack" /><br/><br/>
+  <img src="https://img.shields.io/badge/Laragon-0E83CD?style=for-the-badge&logo=laragon&logoColor=white" alt="Laragon" />
+  <img src="https://img.shields.io/badge/HeidiSQL-1575F9?style=for-the-badge&logo=mysql&logoColor=white" alt="HeidiSQL" />
 </p>
 
 <br/>
