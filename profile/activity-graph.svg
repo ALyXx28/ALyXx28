@@ -35,45 +35,45 @@
 <text x="44" y="138.5" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">40</text>
 <line x1="54" y1="193.0" x2="828" y2="193.0" stroke="#4A4F57" stroke-width="1" stroke-dasharray="3 3"/>
 <text x="44" y="197.0" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">0</text>
-<polygon points="54.0,193.0 54.0,193.0 79.8,193.0 105.6,193.0 131.4,190.1 157.2,193.0 183.0,193.0 208.8,193.0 234.6,193.0 260.4,193.0 286.2,193.0 312.0,193.0 337.8,193.0 363.6,193.0 389.4,193.0 415.2,190.1 441.0,193.0 466.8,193.0 492.6,190.1 518.4,190.1 544.2,193.0 570.0,191.5 595.8,182.8 621.6,190.1 647.4,190.1 673.2,191.5 699.0,190.1 724.8,191.5 750.6,188.6 776.4,76.0 802.2,185.7 828.0,190.1 828.0,193.0" fill="url(#areaGrad)"/>
-<polyline fill="none" stroke="#F4F5F7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="54.0,193.0 79.8,193.0 105.6,193.0 131.4,190.1 157.2,193.0 183.0,193.0 208.8,193.0 234.6,193.0 260.4,193.0 286.2,193.0 312.0,193.0 337.8,193.0 363.6,193.0 389.4,193.0 415.2,190.1 441.0,193.0 466.8,193.0 492.6,190.1 518.4,190.1 544.2,193.0 570.0,191.5 595.8,182.8 621.6,190.1 647.4,190.1 673.2,191.5 699.0,190.1 724.8,191.5 750.6,188.6 776.4,76.0 802.2,185.7 828.0,190.1" class="graph-line"/>
+<polygon points="54.0,193.0 54.0,193.0 79.8,193.0 105.6,190.1 131.4,193.0 157.2,193.0 183.0,193.0 208.8,193.0 234.6,193.0 260.4,193.0 286.2,193.0 312.0,193.0 337.8,193.0 363.6,193.0 389.4,190.1 415.2,193.0 441.0,193.0 466.8,190.1 492.6,190.1 518.4,193.0 544.2,191.5 570.0,182.8 595.8,190.1 621.6,190.1 647.4,191.5 673.2,190.1 699.0,191.5 724.8,188.6 750.6,76.0 776.4,185.7 802.2,190.1 828.0,193.0 828.0,193.0" fill="url(#areaGrad)"/>
+<polyline fill="none" stroke="#F4F5F7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="54.0,193.0 79.8,193.0 105.6,190.1 131.4,193.0 157.2,193.0 183.0,193.0 208.8,193.0 234.6,193.0 260.4,193.0 286.2,193.0 312.0,193.0 337.8,193.0 363.6,193.0 389.4,190.1 415.2,193.0 441.0,193.0 466.8,190.1 492.6,190.1 518.4,193.0 544.2,191.5 570.0,182.8 595.8,190.1 621.6,190.1 647.4,191.5 673.2,190.1 699.0,191.5 724.8,188.6 750.6,76.0 776.4,185.7 802.2,190.1 828.0,193.0" class="graph-line"/>
 <circle cx="54.0" cy="193.0" r="2.2" fill="#A0A5AC"/>
-<text x="54.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">08 Nov</text>
+<text x="54.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">09 Nov</text>
 <circle cx="79.8" cy="193.0" r="2.2" fill="#A0A5AC"/>
-<circle cx="105.6" cy="193.0" r="2.2" fill="#A0A5AC"/>
-<circle cx="131.4" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<circle cx="105.6" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<circle cx="131.4" cy="193.0" r="2.2" fill="#A0A5AC"/>
 <circle cx="157.2" cy="193.0" r="2.2" fill="#A0A5AC"/>
 <circle cx="183.0" cy="193.0" r="2.2" fill="#A0A5AC"/>
-<text x="183.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">13 Nov</text>
+<text x="183.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">14 Nov</text>
 <circle cx="208.8" cy="193.0" r="2.2" fill="#A0A5AC"/>
 <circle cx="234.6" cy="193.0" r="2.2" fill="#A0A5AC"/>
 <circle cx="260.4" cy="193.0" r="2.2" fill="#A0A5AC"/>
 <circle cx="286.2" cy="193.0" r="2.2" fill="#A0A5AC"/>
 <circle cx="312.0" cy="193.0" r="2.2" fill="#A0A5AC"/>
-<text x="312.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">18 Nov</text>
+<text x="312.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">19 Nov</text>
 <circle cx="337.8" cy="193.0" r="2.2" fill="#A0A5AC"/>
 <circle cx="363.6" cy="193.0" r="2.2" fill="#A0A5AC"/>
-<circle cx="389.4" cy="193.0" r="2.2" fill="#A0A5AC"/>
-<circle cx="415.2" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<circle cx="389.4" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<circle cx="415.2" cy="193.0" r="2.2" fill="#A0A5AC"/>
 <circle cx="441.0" cy="193.0" r="2.2" fill="#A0A5AC"/>
-<text x="441.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">23 Nov</text>
-<circle cx="466.8" cy="193.0" r="2.2" fill="#A0A5AC"/>
+<text x="441.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">24 Nov</text>
+<circle cx="466.8" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
 <circle cx="492.6" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
-<circle cx="518.4" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
-<circle cx="544.2" cy="193.0" r="2.2" fill="#A0A5AC"/>
-<circle cx="570.0" cy="191.5" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
-<text x="570.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">28 Nov</text>
-<circle cx="595.8" cy="182.8" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<circle cx="518.4" cy="193.0" r="2.2" fill="#A0A5AC"/>
+<circle cx="544.2" cy="191.5" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<circle cx="570.0" cy="182.8" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<text x="570.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">29 Nov</text>
+<circle cx="595.8" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
 <circle cx="621.6" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
-<circle cx="647.4" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
-<circle cx="673.2" cy="191.5" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
-<circle cx="699.0" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
-<text x="699.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">03 Dec</text>
-<circle cx="724.8" cy="191.5" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
-<circle cx="750.6" cy="188.6" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
-<circle cx="776.4" cy="76.0" r="4" fill="none" stroke="#ffffff" stroke-width="1.5" class="radar-ring"/>
-<circle cx="776.4" cy="76.0" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
-<circle cx="802.2" cy="185.7" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
-<circle cx="828.0" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
-<text x="828.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">08 Dec</text>
+<circle cx="647.4" cy="191.5" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<circle cx="673.2" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<circle cx="699.0" cy="191.5" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<text x="699.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">04 Dec</text>
+<circle cx="724.8" cy="188.6" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<circle cx="750.6" cy="76.0" r="4" fill="none" stroke="#ffffff" stroke-width="1.5" class="radar-ring"/>
+<circle cx="750.6" cy="76.0" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<circle cx="776.4" cy="185.7" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<circle cx="802.2" cy="190.1" r="3.5" fill="#ffffff" stroke="#2B2E33" stroke-width="1.5"/>
+<circle cx="828.0" cy="193.0" r="2.2" fill="#A0A5AC"/>
+<text x="828.0" y="221" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#A0A5AC">09 Dec</text>
 </svg>
