@@ -21,28 +21,28 @@
 <rect x="28" y="52" width="42" height="3" rx="1.5" fill="#F4F5F7"/>
 <rect x="28" y="70" width="364" height="10" rx="5" fill="#16181B"/>
 <g clip-path="url(#bar)"><g class="bar-group">
-<rect x="28.00" y="70" width="161.71" height="10" fill="#F4F5F7" stroke="#2B2E33" stroke-width="1"/>
-<rect x="189.71" y="70" width="108.80" height="10" fill="#D2D5DA" stroke="#2B2E33" stroke-width="1"/>
-<rect x="298.51" y="70" width="37.45" height="10" fill="#B0B4BB" stroke="#2B2E33" stroke-width="1"/>
-<rect x="335.97" y="70" width="28.06" height="10" fill="#8E939B" stroke="#2B2E33" stroke-width="1"/>
-<rect x="364.02" y="70" width="26.43" height="10" fill="#6E737C" stroke="#2B2E33" stroke-width="1"/>
-<rect x="390.45" y="70" width="1.55" height="10" fill="#545860" stroke="#2B2E33" stroke-width="1"/>
+<rect x="28.00" y="70" width="158.31" height="10" fill="#F4F5F7" stroke="#2B2E33" stroke-width="1"/>
+<rect x="186.31" y="70" width="114.17" height="10" fill="#D2D5DA" stroke="#2B2E33" stroke-width="1"/>
+<rect x="300.48" y="70" width="36.66" height="10" fill="#B0B4BB" stroke="#2B2E33" stroke-width="1"/>
+<rect x="337.15" y="70" width="27.47" height="10" fill="#8E939B" stroke="#2B2E33" stroke-width="1"/>
+<rect x="364.61" y="70" width="25.87" height="10" fill="#6E737C" stroke="#2B2E33" stroke-width="1"/>
+<rect x="390.48" y="70" width="1.52" height="10" fill="#545860" stroke="#2B2E33" stroke-width="1"/>
 </g></g>
 <circle cx="33" cy="110" r="5" fill="#F4F5F7"/>
 <text x="46" y="114" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#D5D8DC">HTML</text>
-<text x="193" y="114" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A0A5AC">44.4%</text>
+<text x="193" y="114" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A0A5AC">43.5%</text>
 <circle cx="223" cy="110" r="5" fill="#D2D5DA"/>
 <text x="236" y="114" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#D5D8DC">Java</text>
-<text x="383" y="114" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A0A5AC">29.9%</text>
+<text x="383" y="114" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A0A5AC">31.4%</text>
 <circle cx="33" cy="140" r="5" fill="#B0B4BB"/>
 <text x="46" y="144" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#D5D8DC">CSS</text>
-<text x="193" y="144" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A0A5AC">10.3%</text>
+<text x="193" y="144" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A0A5AC">10.1%</text>
 <circle cx="223" cy="140" r="5" fill="#8E939B"/>
 <text x="236" y="144" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#D5D8DC">PHP</text>
-<text x="383" y="144" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A0A5AC">7.7%</text>
+<text x="383" y="144" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A0A5AC">7.5%</text>
 <circle cx="33" cy="170" r="5" fill="#6E737C"/>
 <text x="46" y="174" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#D5D8DC">Blade</text>
-<text x="193" y="174" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A0A5AC">7.3%</text>
+<text x="193" y="174" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A0A5AC">7.1%</text>
 <circle cx="223" cy="170" r="5" fill="#545860"/>
 <text x="236" y="174" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#D5D8DC">JavaScript</text>
 <text x="383" y="174" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A0A5AC">0.4%</text>
