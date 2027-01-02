@@ -8,10 +8,10 @@
   </defs>
   <style>
     @keyframes arcIn0 { from { stroke-dashoffset: 257.61; } to { stroke-dashoffset: 20.61; } }
-    @keyframes arcIn1 { from { stroke-dashoffset: 219.91; } to { stroke-dashoffset: 68.01; } }
-    @keyframes arcIn2 { from { stroke-dashoffset: 182.21; } to { stroke-dashoffset: 128.39; } }
-    @keyframes arcIn3 { from { stroke-dashoffset: 144.51; } to { stroke-dashoffset: 112.23; } }
-    @keyframes arcIn4 { from { stroke-dashoffset: 106.81; } to { stroke-dashoffset: 90.76; } }
+    @keyframes arcIn1 { from { stroke-dashoffset: 219.91; } to { stroke-dashoffset: 67.92; } }
+    @keyframes arcIn2 { from { stroke-dashoffset: 182.21; } to { stroke-dashoffset: 128.42; } }
+    @keyframes arcIn3 { from { stroke-dashoffset: 144.51; } to { stroke-dashoffset: 112.10; } }
+    @keyframes arcIn4 { from { stroke-dashoffset: 106.81; } to { stroke-dashoffset: 90.68; } }
     @keyframes arcIn5 { from { stroke-dashoffset: 69.12; } to { stroke-dashoffset: 67.73; } }
   </style>
 
@@ -22,14 +22,14 @@
   <path d="M 128.00,126.00 A 82.00,82.00 0 0,1 292.00,126.00" fill="none" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:257.61;stroke-dashoffset:20.61;animation:arcIn0 1.0s cubic-bezier(0.22,1,0.36,1) 0.00s backwards;"/>
   <circle cx="289.42" cy="105.61" r="2.6" fill="#F8FAFC"/>
   <path d="M 140.00,126.00 A 70.00,70.00 0 0,1 280.00,126.00" fill="none" stroke="#2A303C" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 140.00,126.00 A 70.00,70.00 0 0,1 280.00,126.00" fill="none" stroke="#6EE7B7" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:219.91;stroke-dashoffset:68.01;animation:arcIn1 1.0s cubic-bezier(0.22,1,0.36,1) 0.08s backwards;"/>
-  <circle cx="249.48" cy="68.20" r="2.6" fill="#6EE7B7"/>
+  <path d="M 140.00,126.00 A 70.00,70.00 0 0,1 280.00,126.00" fill="none" stroke="#6EE7B7" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:219.91;stroke-dashoffset:67.92;animation:arcIn1 1.0s cubic-bezier(0.22,1,0.36,1) 0.08s backwards;"/>
+  <circle cx="249.55" cy="68.25" r="2.6" fill="#6EE7B7"/>
   <path d="M 152.00,126.00 A 58.00,58.00 0 0,1 268.00,126.00" fill="none" stroke="#2A303C" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 152.00,126.00 A 58.00,58.00 0 0,1 268.00,126.00" fill="none" stroke="#CBD5E1" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:182.21;stroke-dashoffset:128.39;animation:arcIn2 1.0s cubic-bezier(0.22,1,0.36,1) 0.16s backwards;"/>
+  <path d="M 152.00,126.00 A 58.00,58.00 0 0,1 268.00,126.00" fill="none" stroke="#CBD5E1" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:182.21;stroke-dashoffset:128.42;animation:arcIn2 1.0s cubic-bezier(0.22,1,0.36,1) 0.16s backwards;"/>
   <path d="M 164.00,126.00 A 46.00,46.00 0 0,1 256.00,126.00" fill="none" stroke="#2A303C" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 164.00,126.00 A 46.00,46.00 0 0,1 256.00,126.00" fill="none" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:144.51;stroke-dashoffset:112.23;animation:arcIn3 1.0s cubic-bezier(0.22,1,0.36,1) 0.24s backwards;"/>
+  <path d="M 164.00,126.00 A 46.00,46.00 0 0,1 256.00,126.00" fill="none" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:144.51;stroke-dashoffset:112.10;animation:arcIn3 1.0s cubic-bezier(0.22,1,0.36,1) 0.24s backwards;"/>
   <path d="M 176.00,126.00 A 34.00,34.00 0 0,1 244.00,126.00" fill="none" stroke="#2A303C" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 176.00,126.00 A 34.00,34.00 0 0,1 244.00,126.00" fill="none" stroke="#64748B" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:106.81;stroke-dashoffset:90.76;animation:arcIn4 1.0s cubic-bezier(0.22,1,0.36,1) 0.32s backwards;"/>
+  <path d="M 176.00,126.00 A 34.00,34.00 0 0,1 244.00,126.00" fill="none" stroke="#64748B" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:106.81;stroke-dashoffset:90.68;animation:arcIn4 1.0s cubic-bezier(0.22,1,0.36,1) 0.32s backwards;"/>
   <path d="M 188.00,126.00 A 22.00,22.00 0 0,1 232.00,126.00" fill="none" stroke="#2A303C" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
   <path d="M 188.00,126.00 A 22.00,22.00 0 0,1 232.00,126.00" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:69.12;stroke-dashoffset:67.73;animation:arcIn5 1.0s cubic-bezier(0.22,1,0.36,1) 0.40s backwards;"/>
   <circle cx="210" cy="126" r="2.2" fill="#94A3B8" opacity="0.5"/>
