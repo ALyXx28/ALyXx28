@@ -56,7 +56,7 @@
 
   <!-- Centered Single-Line Roles (ALL Pure White!) -->
   <text x="430" y="218" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="600" fill="#F8FAFC">
-    Backend Developer<tspan fill="#6EE7B7">   ·   </tspan>Database Architect<tspan fill="#6EE7B7">   ·   </tspan>Desktop App Builder<tspan fill="#6EE7B7">   ·   </tspan>Web Developer
+    Backend Developer<tspan fill="#6EE7B7">   ·   </tspan>Database Architect<tspan fill="#6EE7B7">   ·   </tspan>Desktop App Developer<tspan fill="#6EE7B7">   ·   </tspan>Web Developer
   </text>
 
   <!-- Subtle Centered Featured Repo Line -->
