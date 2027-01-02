@@ -122,7 +122,7 @@
 &lt;/p&gt;
 
 &lt;p align=&quot;center&quot;&gt;
-  &lt;img src=&quot;https://streak-stats.demolab.com?user=ALyXx28&amp;background=161B22&amp;border=2A303C&amp;stroke=2A303C&amp;ring=6EE7B7&amp;fire=6EE7B7&amp;currStreakNum=F8FAFC&amp;sideNums=F8FAFC&amp;currStreakLabel=6EE7B7&amp;sideLabels=94A3B8&amp;dates=64748B&amp;dividers=2A303C&amp;hide_border=false&quot; alt=&quot;GitHub Streak&quot; /&gt;
+  &lt;img width=&quot;100%&quot; src=&quot;profile/streak.svg&quot; alt=&quot;Contribution Streak&quot; /&gt;
 &lt;/p&gt;
 
 &lt;p align=&quot;center&quot;&gt;
