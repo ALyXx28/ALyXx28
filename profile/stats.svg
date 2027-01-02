@@ -1,45 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200">
-
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="205" viewBox="0 0 420 205">
   <defs>
-    <pattern id="blueprintGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1A3357" stroke-width="0.7"/>
-    </pattern>
+    <linearGradient id="semiGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+    <linearGradient id="stripLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#CBD5E1" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#CBD5E1" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-<style>
-          @keyframes drawRing {
-            from { stroke-dashoffset: 264; }
-            to { stroke-dashoffset: 74; }
-          }
-          @keyframes pulseDot {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
-          }
-          .ring-progress {
-            stroke-dasharray: 264;
-            stroke-dashoffset: 74;
-            animation: drawRing 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
-          }
-          .live-dot { animation: pulseDot 2.2s ease-in-out infinite; }
-        </style>
-<rect x="0.5" y="0.5" width="419" height="199" rx="14" fill="#10233F" stroke="#2C4A75"/>
-<rect x="6" y="6" width="408" height="188" rx="10" fill="url(#blueprintGrid)"/>
-<text x="28" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700" fill="#ffffff">ALyXx28's GitHub Stats</text>
-<circle cx="384" cy="36" r="4" fill="#F2C14E" class="live-dot"/>
-<rect x="28" y="52" width="42" height="3" rx="1.5" fill="#F2C14E"/>
-<circle cx="32" cy="83" r="3.5" fill="#F2C14E"/>
-<text x="44" y="88" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#9DB4D6">Total Stars</text>
-<text x="200" y="88" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">2</text>
-<circle cx="32" cy="110" r="3.5" fill="#F2C14E"/>
-<text x="44" y="115" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#9DB4D6">Total Commits</text>
-<text x="200" y="115" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">180</text>
-<circle cx="32" cy="137" r="3.5" fill="#F2C14E"/>
-<text x="44" y="142" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#9DB4D6">Total PRs</text>
-<text x="200" y="142" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">2</text>
-<circle cx="32" cy="164" r="3.5" fill="#F2C14E"/>
-<text x="44" y="169" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#9DB4D6">Followers</text>
-<text x="200" y="169" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">2</text>
-<circle cx="336" cy="112" r="42" fill="none" stroke="#0A1830" stroke-width="8"/>
-<circle cx="336" cy="112" r="42" fill="none" stroke="#F2C14E" stroke-width="8" stroke-linecap="round" class="ring-progress" transform="rotate(-90 336 112)"/>
-<text x="336" y="119" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">12</text>
-<text x="336" y="172" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9DB4D6">Public Repos</text>
+  <style>
+    @keyframes drawGauge { from { stroke-dashoffset: 226.19; } to { stroke-dashoffset: 90.48; } }
+    @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .gauge-fill { stroke-dasharray: 226.19; stroke-dashoffset: 90.48; animation: drawGauge 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards; }
+    .live-dot { animation: livePulse 2.4s ease-in-out infinite; }
+    .metric-val { animation: fadeUp 0.7s ease-out backwards; }
+  </style>
+
+  <!-- Centered Header + Live Telemetry Dot -->
+  <text x="214" y="22" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="9.8" font-weight="700" letter-spacing="2" fill="#94A3B8">GITHUB METRICS</text>
+  <circle cx="151" cy="18.6" r="2.6" fill="#6EE7B7" class="live-dot"/>
+
+  <!-- Topographic Outer Contour Arc & Rim Ticks -->
+  <path d="M 124.00,120.00 A 86.00,86.00 0 0,1 296.00,120.00" fill="none" stroke="#CBD5E1" stroke-width="0.6" opacity="0.22"/>
+  <line x1="294.00" y1="120.00" x2="299.00" y2="120.00" stroke="#CBD5E1" stroke-width="0.9" opacity="0.5"/>
+  <line x1="282.75" y1="78.00" x2="285.34" y2="76.50" stroke="#CBD5E1" stroke-width="0.9" opacity="0.24"/>
+  <line x1="252.00" y1="47.25" x2="253.50" y2="44.66" stroke="#CBD5E1" stroke-width="0.9" opacity="0.24"/>
+  <line x1="210.00" y1="36.00" x2="210.00" y2="31.00" stroke="#CBD5E1" stroke-width="0.9" opacity="0.5"/>
+  <line x1="168.00" y1="47.25" x2="166.50" y2="44.66" stroke="#CBD5E1" stroke-width="0.9" opacity="0.24"/>
+  <line x1="137.25" y1="78.00" x2="134.66" y2="76.50" stroke="#CBD5E1" stroke-width="0.9" opacity="0.24"/>
+  <line x1="126.00" y1="120.00" x2="121.00" y2="120.00" stroke="#CBD5E1" stroke-width="0.9" opacity="0.5"/>
+  <path d="M 138.00,120.00 A 72.00,72.00 0 0,1 282.00,120.00" fill="none" stroke="#2A303C" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 138.00,120.00 A 72.00,72.00 0 0,1 282.00,120.00" fill="none" stroke="url(#semiGrad)" stroke-width="7" stroke-linecap="round" class="gauge-fill"/>
+  <circle cx="232.25" cy="51.52" r="3.4" fill="#6EE7B7"/>
+  <circle cx="232.25" cy="51.52" r="6.2" fill="none" stroke="#6EE7B7" stroke-width="0.8" opacity="0.4"/>
+
+  <!-- Center Big Number -->
+  <text x="210" y="102" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="38" font-weight="800" fill="#F8FAFC">12</text>
+  <text x="210" y="122" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="600" letter-spacing="1.6" fill="#6EE7B7">PUBLIC REPOS</text>
+
+  <line x1="20" y1="138" x2="400" y2="138" stroke="url(#stripLine)" stroke-width="1"/>
+
+  <!-- 4-Column Centered Metrics (floating, no boxes) -->
+  <text x="64" y="166" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="18" font-weight="800" fill="#F8FAFC" class="metric-val" style="animation-delay:0.00s">182</text>
+  <text x="64" y="184" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="8.8" letter-spacing="0.9" fill="#94A3B8">COMMITS</text>
+  <line x1="118" y1="152" x2="118" y2="184" stroke="#2A303C" stroke-width="1"/>
+  <text x="164" y="166" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="18" font-weight="800" fill="#F8FAFC" class="metric-val" style="animation-delay:0.12s">2</text>
+  <text x="164" y="184" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="8.8" letter-spacing="0.9" fill="#94A3B8">STARS</text>
+  <line x1="210" y1="152" x2="210" y2="184" stroke="#2A303C" stroke-width="1"/>
+  <text x="256" y="166" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="18" font-weight="800" fill="#F8FAFC" class="metric-val" style="animation-delay:0.24s">2</text>
+  <text x="256" y="184" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="8.8" letter-spacing="0.9" fill="#94A3B8">PRS</text>
+  <line x1="302" y1="152" x2="302" y2="184" stroke="#2A303C" stroke-width="1"/>
+  <text x="354" y="166" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="18" font-weight="800" fill="#F8FAFC" class="metric-val" style="animation-delay:0.36s">2</text>
+  <text x="354" y="184" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="8.8" letter-spacing="0.9" fill="#94A3B8">FOLLOWERS</text>
 </svg>

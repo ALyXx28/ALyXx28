@@ -1,49 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200">
-<defs>
-<pattern id="blueprintGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-<path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1A3357" stroke-width="0.7"/>
-</pattern>
-<clipPath id="bar"><rect x="28" y="70" width="364" height="10" rx="5"/></clipPath>
-</defs>
-<style>
-          @keyframes barReveal {
-            from { transform: scaleX(0); }
-            to { transform: scaleX(1); }
-          }
-          .bar-group {
-            transform-origin: 28px 75px;
-            animation: barReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
-          }
-        </style>
-<rect x="0.5" y="0.5" width="419" height="199" rx="14" fill="#10233F" stroke="#2C4A75"/>
-<rect x="6" y="6" width="408" height="188" rx="10" fill="url(#blueprintGrid)"/>
-<text x="28" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700" fill="#ffffff">Most Used Languages</text>
-<rect x="28" y="52" width="42" height="3" rx="1.5" fill="#F2C14E"/>
-<rect x="28" y="70" width="364" height="10" rx="5" fill="#0A1830"/>
-<g clip-path="url(#bar)"><g class="bar-group">
-<rect x="28.00" y="70" width="146.32" height="10" fill="#F2C14E" stroke="#10233F" stroke-width="1"/>
-<rect x="174.32" y="70" width="109.86" height="10" fill="#6FB1FC" stroke="#10233F" stroke-width="1"/>
-<rect x="284.17" y="70" width="46.98" height="10" fill="#5FD0B3" stroke="#10233F" stroke-width="1"/>
-<rect x="331.15" y="70" width="35.53" height="10" fill="#B99CFF" stroke="#10233F" stroke-width="1"/>
-<rect x="366.69" y="70" width="23.91" height="10" fill="#FF8F7A" stroke="#10233F" stroke-width="1"/>
-<rect x="390.60" y="70" width="1.40" height="10" fill="#9DB4D6" stroke="#10233F" stroke-width="1"/>
-</g></g>
-<circle cx="33" cy="110" r="5" fill="#F2C14E"/>
-<text x="46" y="114" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#EAF2FF">HTML</text>
-<text x="193" y="114" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#9DB4D6">40.2%</text>
-<circle cx="223" cy="110" r="5" fill="#6FB1FC"/>
-<text x="236" y="114" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#EAF2FF">Java</text>
-<text x="383" y="114" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#9DB4D6">30.2%</text>
-<circle cx="33" cy="140" r="5" fill="#5FD0B3"/>
-<text x="46" y="144" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#EAF2FF">PHP</text>
-<text x="193" y="144" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#9DB4D6">12.9%</text>
-<circle cx="223" cy="140" r="5" fill="#B99CFF"/>
-<text x="236" y="144" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#EAF2FF">CSS</text>
-<text x="383" y="144" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#9DB4D6">9.8%</text>
-<circle cx="33" cy="170" r="5" fill="#FF8F7A"/>
-<text x="46" y="174" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#EAF2FF">Blade</text>
-<text x="193" y="174" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#9DB4D6">6.6%</text>
-<circle cx="223" cy="170" r="5" fill="#9DB4D6"/>
-<text x="236" y="174" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#EAF2FF">JavaScript</text>
-<text x="383" y="174" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#9DB4D6">0.4%</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="205" viewBox="0 0 420 205">
+  <defs>
+    <linearGradient id="lLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#CBD5E1" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#CBD5E1" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes arcIn0 { from { stroke-dashoffset: 257.61; } to { stroke-dashoffset: 20.61; } }
+    @keyframes arcIn1 { from { stroke-dashoffset: 219.91; } to { stroke-dashoffset: 68.01; } }
+    @keyframes arcIn2 { from { stroke-dashoffset: 182.21; } to { stroke-dashoffset: 128.39; } }
+    @keyframes arcIn3 { from { stroke-dashoffset: 144.51; } to { stroke-dashoffset: 112.23; } }
+    @keyframes arcIn4 { from { stroke-dashoffset: 106.81; } to { stroke-dashoffset: 90.76; } }
+    @keyframes arcIn5 { from { stroke-dashoffset: 69.12; } to { stroke-dashoffset: 67.73; } }
+  </style>
+
+  <text x="210" y="22" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="9.8" font-weight="700" letter-spacing="2" fill="#94A3B8">MOST USED LANGUAGES</text>
+
+  <!-- Concentric Topographic Language Arcs -->
+  <path d="M 128.00,126.00 A 82.00,82.00 0 0,1 292.00,126.00" fill="none" stroke="#2A303C" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 128.00,126.00 A 82.00,82.00 0 0,1 292.00,126.00" fill="none" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:257.61;stroke-dashoffset:20.61;animation:arcIn0 1.0s cubic-bezier(0.22,1,0.36,1) 0.00s backwards;"/>
+  <circle cx="289.42" cy="105.61" r="2.6" fill="#F8FAFC"/>
+  <path d="M 140.00,126.00 A 70.00,70.00 0 0,1 280.00,126.00" fill="none" stroke="#2A303C" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 140.00,126.00 A 70.00,70.00 0 0,1 280.00,126.00" fill="none" stroke="#6EE7B7" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:219.91;stroke-dashoffset:68.01;animation:arcIn1 1.0s cubic-bezier(0.22,1,0.36,1) 0.08s backwards;"/>
+  <circle cx="249.48" cy="68.20" r="2.6" fill="#6EE7B7"/>
+  <path d="M 152.00,126.00 A 58.00,58.00 0 0,1 268.00,126.00" fill="none" stroke="#2A303C" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 152.00,126.00 A 58.00,58.00 0 0,1 268.00,126.00" fill="none" stroke="#CBD5E1" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:182.21;stroke-dashoffset:128.39;animation:arcIn2 1.0s cubic-bezier(0.22,1,0.36,1) 0.16s backwards;"/>
+  <path d="M 164.00,126.00 A 46.00,46.00 0 0,1 256.00,126.00" fill="none" stroke="#2A303C" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 164.00,126.00 A 46.00,46.00 0 0,1 256.00,126.00" fill="none" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:144.51;stroke-dashoffset:112.23;animation:arcIn3 1.0s cubic-bezier(0.22,1,0.36,1) 0.24s backwards;"/>
+  <path d="M 176.00,126.00 A 34.00,34.00 0 0,1 244.00,126.00" fill="none" stroke="#2A303C" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 176.00,126.00 A 34.00,34.00 0 0,1 244.00,126.00" fill="none" stroke="#64748B" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:106.81;stroke-dashoffset:90.76;animation:arcIn4 1.0s cubic-bezier(0.22,1,0.36,1) 0.32s backwards;"/>
+  <path d="M 188.00,126.00 A 22.00,22.00 0 0,1 232.00,126.00" fill="none" stroke="#2A303C" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 188.00,126.00 A 22.00,22.00 0 0,1 232.00,126.00" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round" style="stroke-dasharray:69.12;stroke-dashoffset:67.73;animation:arcIn5 1.0s cubic-bezier(0.22,1,0.36,1) 0.40s backwards;"/>
+  <circle cx="210" cy="126" r="2.2" fill="#94A3B8" opacity="0.5"/>
+
+  <line x1="20" y1="138" x2="400" y2="138" stroke="url(#lLine)" stroke-width="1"/>
+
+  <!-- Balanced 2-row Inline Legend -->
+  <circle cx="34" cy="155.5" r="3" fill="#F8FAFC"/>
+  <text x="43" y="159" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#F8FAFC">HTML <tspan font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" fill="#CBD5E1">40.2%</tspan></text>
+  <circle cx="162" cy="155.5" r="3" fill="#6EE7B7"/>
+  <text x="171" y="159" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#F8FAFC">Java <tspan font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" fill="#CBD5E1">30.2%</tspan></text>
+  <circle cx="286" cy="155.5" r="3" fill="#CBD5E1"/>
+  <text x="295" y="159" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#F8FAFC">PHP <tspan font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" fill="#CBD5E1">12.9%</tspan></text>
+  <circle cx="34" cy="179.5" r="3" fill="#94A3B8"/>
+  <text x="43" y="183" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#F8FAFC">CSS <tspan font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" fill="#CBD5E1">9.8%</tspan></text>
+  <circle cx="162" cy="179.5" r="3" fill="#64748B"/>
+  <text x="171" y="183" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#F8FAFC">Blade <tspan font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" fill="#CBD5E1">6.6%</tspan></text>
+  <circle cx="286" cy="179.5" r="3" fill="#475569"/>
+  <text x="295" y="183" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#F8FAFC">JavaScript <tspan font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" fill="#CBD5E1">0.4%</tspan></text>
 </svg>
