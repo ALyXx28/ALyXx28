@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=14&duration=3000&pause=1000&color=6EE7B7&center=true&vCenter=true&width=640&lines=Mahasiswa+S1+Sistem+Informasi;Backend+%26+Relational+Database+Enthusiast;Java+%E2%80%A2+JavaFX+%E2%80%A2+MySQL+%E2%80%A2+Maven;PHP+%E2%80%A2+BLADE+%E2%80%A2+Tailwind+%E2%80%A2+MySQL+%E2%80%A2+LARAVEL;First-Principles+Learner;Desktop+App+Developer+&+Web+Developer" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=14&duration=3000&pause=1000&color=6EE7B7&center=true&vCenter=true&width=640&lines=Mahasiswa+S1+Sistem+Informasi;Backend+%26+Relational+Database+Enthusiast;Java+%E2%80%A2+JavaFX+%E2%80%A2+MySQL+%E2%80%A2+Maven;PHP+%E2%80%A2+BLADE+%E2%80%A2+Tailwind+%E2%80%A2+MySQL+%E2%80%A2+LARAVEL;First-Principles+Learner;Desktop+App+Developer+%26+Web+Developer" alt="Typing SVG" />
   </a>
 </p>
 
