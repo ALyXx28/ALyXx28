@@ -9,16 +9,16 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 PLACEHOLDER = os.environ.get("PLACEHOLDER") == "1"
 OUT = os.environ.get("OUT_DIR", "profile")
 
-BG = "#2B2E33"
-BORDER = "#4A4F57"
-TRACK = "#16181B"
-ACCENT = "#F4F5F7"
-TEXT = "#D5D8DC"
-MUTED = "#A0A5AC"
+BG = "#10233F"
+BORDER = "#2C4A75"
+TRACK = "#0A1830"
+ACCENT = "#F2C14E"
+TEXT = "#EAF2FF"
+MUTED = "#9DB4D6"
 FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
 SERIF = "Georgia, 'Times New Roman', serif"
 
-GRAYS = ["#F4F5F7", "#D2D5DA", "#B0B4BB", "#8E939B", "#6E737C", "#545860"]
+GRAYS = ["#F2C14E", "#6FB1FC", "#5FD0B3", "#B99CFF", "#FF8F7A", "#9DB4D6"]
 
 
 def api(path, extra_headers=None):
@@ -51,10 +51,7 @@ def graphql(query, variables):
 
 
 def safe_count(path, extra_headers=None):
-    try:
-        return api(path, extra_headers=extra_headers).get("total_count", 0)
-    except Exception:
-        return 0
+    return api(path, extra_headers=extra_headers)["total_count"]
 
 
 def get_contributions():
@@ -74,22 +71,10 @@ def get_contributions():
       }
     }
     """
-    try:
-        res = graphql(query, {"login": USER})
-        weeks = (
-            res.get("data", {})
-            .get("user", {})
-            .get("contributionsCollection", {})
-            .get("contributionCalendar", {})
-            .get("weeks", [])
-        )
-        days = []
-        for w in weeks:
-            for d in w.get("contributionDays", []):
-                days.append((d["date"], d["contributionCount"]))
-        return days[-31:]
-    except Exception:
-        return []
+    res = graphql(query, {"login": USER})
+    weeks = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+    days = [(d["date"], d["contributionCount"]) for w in weeks for d in w["contributionDays"]]
+    return days[-31:]
 
 
 def collect():
@@ -108,10 +93,7 @@ def collect():
     stars = sum(r["stargazers_count"] for r in own)
     langs = {}
     for r in own:
-        try:
-            data = api("/repos/%s/%s/languages" % (USER, r["name"]))
-        except Exception:
-            continue
+        data = api("/repos/%s/%s/languages" % (USER, r["name"]))
         for name, size in data.items():
             langs[name] = langs.get(name, 0) + size
 
@@ -136,7 +118,7 @@ def grid_defs():
     return """
   <defs>
     <pattern id="blueprintGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#35393F" stroke-width="0.7"/>
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1A3357" stroke-width="0.7"/>
     </pattern>
   </defs>"""
 
@@ -175,7 +157,7 @@ def stats_svg(d):
         '<rect x="0.5" y="0.5" width="419" height="199" rx="14" fill="%s" stroke="%s"/>' % (BG, BORDER),
         '<rect x="6" y="6" width="408" height="188" rx="10" fill="url(#blueprintGrid)"/>',
         '<text x="28" y="42" font-family="%s" font-size="18" font-weight="700" fill="#ffffff">%s\'s GitHub Stats</text>' % (SERIF, escape(USER)),
-        '<circle cx="384" cy="36" r="4" fill="#F4F5F7" class="live-dot"/>',
+        '<circle cx="384" cy="36" r="4" fill="#F2C14E" class="live-dot"/>',
         '<rect x="28" y="52" width="42" height="3" rx="1.5" fill="%s"/>' % ACCENT,
     ]
 
@@ -206,7 +188,7 @@ def langs_svg(d):
         '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200">',
         '<defs>',
         '<pattern id="blueprintGrid" width="20" height="20" patternUnits="userSpaceOnUse">',
-        '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="#35393F" stroke-width="0.7"/>',
+        '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1A3357" stroke-width="0.7"/>',
         '</pattern>',
         '<clipPath id="bar"><rect x="28" y="70" width="364" height="10" rx="5"/></clipPath>',
         '</defs>',
@@ -273,7 +255,7 @@ def activity_svg(d):
         '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">' % (w, h, w, h),
         '<defs>',
         '<pattern id="blueprintGrid" width="20" height="20" patternUnits="userSpaceOnUse">',
-        '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="#35393F" stroke-width="0.7"/>',
+        '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1A3357" stroke-width="0.7"/>',
         '</pattern>',
         '<linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">',
         '<stop offset="0%%" stop-color="%s" stop-opacity="0.32"/>' % ACCENT,
