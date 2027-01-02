@@ -578,24 +578,28 @@ def langs_svg(d):
     return "\n".join(parts)
 
 
-def smooth_bezier_path(pts, tension=0.22):
-    if not pts:
-        return ""
-    if len(pts) == 1:
-        return f"M {pts[0][0]:.1f},{pts[0][1]:.1f}"
-    d = [f"M {pts[0][0]:.1f},{pts[0][1]:.1f}"]
-    n = len(pts)
-    for i in range(n - 1):
-        p0 = pts[max(i - 1, 0)]
-        p1 = pts[i]
-        p2 = pts[i + 1]
-        p3 = pts[min(i + 2, n - 1)]
-        c1x = p1[0] + (p2[0] - p0[0]) * tension
-        c1y = p1[1] + (p2[1] - p0[1]) * tension
-        c2x = p2[0] - (p3[0] - p1[0]) * tension
-        c2y = p2[1] - (p3[1] - p1[1]) * tension
-        d.append(f"C {c1x:.1f},{c1y:.1f} {c2x:.1f},{c2y:.1f} {p2[0]:.1f},{p2[1]:.1f}")
-    return " ".join(d)
+def iso_box(cx, base_y, w_half, depth_dx, depth_dy, height, top_fill, left_fill, right_fill, stroke="none", sw=0.0):
+    lx = cx - w_half
+    ly = base_y - 2.2
+    rx = cx + w_half
+    ry = base_y
+
+    fl_x, fl_y = lx, ly - height
+    fr_x, fr_y = rx, ry - height
+    br_x, br_y = rx + depth_dx, ry - depth_dy - height
+    bl_x, bl_y = lx + depth_dx, ly - depth_dy - height
+    bbr_x, bbr_y = rx + depth_dx, ry - depth_dy
+
+    left_pts = f"{lx:.1f},{ly:.1f} {rx:.1f},{ry:.1f} {fr_x:.1f},{fr_y:.1f} {fl_x:.1f},{fl_y:.1f}"
+    right_pts = f"{rx:.1f},{ry:.1f} {bbr_x:.1f},{bbr_y:.1f} {br_x:.1f},{br_y:.1f} {fr_x:.1f},{fr_y:.1f}"
+    top_pts = f"{fl_x:.1f},{fl_y:.1f} {fr_x:.1f},{fr_y:.1f} {br_x:.1f},{br_y:.1f} {bl_x:.1f},{bl_y:.1f}"
+
+    st = f' stroke="{stroke}" stroke-width="{sw:.1f}" stroke-linejoin="round"' if stroke != "none" else ""
+    return [
+        f'    <polygon points="{left_pts}" fill="{left_fill}"{st}/>',
+        f'    <polygon points="{right_pts}" fill="{right_fill}"{st}/>',
+        f'    <polygon points="{top_pts}" fill="{top_fill}"{st}/>',
+    ], (lx, ly, rx, ry, fl_x, fl_y, fr_x, fr_y, br_x, br_y, bl_x, bl_y)
 
 
 def activity_svg(d):
@@ -604,12 +608,11 @@ def activity_svg(d):
         today = datetime.utcnow().date()
         days = [((today - timedelta(days=30 - i)).strftime("%Y-%m-%d"), 0) for i in range(31)]
 
-    w, h = 860, 240
-    center_y = 126.0
-    max_half_h = 54.0
-    pad_l, pad_r = 46.0, 46.0
+    w, h = 860, 276
+    pad_l, pad_r = 44.0, 54.0
     plot_w = w - pad_l - pad_r
-    axis_y = 192.0
+    base_y = 208.0
+    max_b_h = 108.0
 
     counts = [int(c) for _, c in days]
     total_31 = sum(counts)
@@ -629,142 +632,335 @@ def activity_svg(d):
         except Exception:
             parsed_dates.append(None)
 
-    wave_a = make_sine_wave(w, center_y, 13.5, 1.45, 0.35)
-    wave_b = make_sine_wave(w, center_y, 9.2, 1.45, 3.55)
+    peak_lbl = parsed_dates[peak_idx].strftime("%d %b") if parsed_dates[peak_idx] else days[peak_idx][0][-5:]
+
+    n = len(days)
+    step_x = plot_w / max(n - 1, 1)
+    w_half = 8.4
+    depth_dx = 7.6
+    depth_dy = 6.2
+    peak_cx = pad_l + peak_idx * step_x
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
         '  <defs>',
-        '    <linearGradient id="horizon" x1="0" y1="0" x2="1" y2="0">',
+        '    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">',
+        '      <stop offset="0%" stop-color="#070B12"/>',
+        '      <stop offset="58%" stop-color="#0C1420"/>',
+        '      <stop offset="100%" stop-color="#111C2C"/>',
+        '    </linearGradient>',
+        '    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">',
+        f'      <stop offset="0%" stop-color="{SILVER}" stop-opacity="0.28"/>',
+        f'      <stop offset="100%" stop-color="{SILVER}" stop-opacity="0"/>',
+        '    </radialGradient>',
+        '    <radialGradient id="cityAura" cx="50%" cy="62%" r="48%">',
+        f'      <stop offset="0%" stop-color="{MINT}" stop-opacity="0.22"/>',
+        '      <stop offset="48%" stop-color="#0EA5E9" stop-opacity="0.07"/>',
+        '      <stop offset="100%" stop-color="#070B12" stop-opacity="0"/>',
+        '    </radialGradient>',
+        '    <linearGradient id="deckTop" x1="0" y1="0" x2="1" y2="0">',
+        '      <stop offset="0%" stop-color="#0F1722" stop-opacity="0.88"/>',
+        '      <stop offset="50%" stop-color="#1A2637" stop-opacity="0.96"/>',
+        '      <stop offset="100%" stop-color="#0F1722" stop-opacity="0.88"/>',
+        '    </linearGradient>',
+        '    <linearGradient id="deckEdge" x1="0" y1="0" x2="1" y2="0">',
         f'      <stop offset="0%" stop-color="{SILVER}" stop-opacity="0"/>',
-        f'      <stop offset="18%" stop-color="{SILVER}" stop-opacity="0.35"/>',
-        f'      <stop offset="82%" stop-color="{SILVER}" stop-opacity="0.35"/>',
+        f'      <stop offset="16%" stop-color="{SILVER}" stop-opacity="0.32"/>',
+        f'      <stop offset="50%" stop-color="{MINT}" stop-opacity="0.68"/>',
+        f'      <stop offset="84%" stop-color="{SILVER}" stop-opacity="0.32"/>',
         f'      <stop offset="100%" stop-color="{SILVER}" stop-opacity="0"/>',
         '    </linearGradient>',
+        '    <linearGradient id="peakLeft" x1="0" y1="0" x2="0" y2="1">',
+        '      <stop offset="0%" stop-color="#6EE7B7"/>',
+        '      <stop offset="48%" stop-color="#10B981"/>',
+        '      <stop offset="100%" stop-color="#065F46"/>',
+        '    </linearGradient>',
+        '    <linearGradient id="peakRight" x1="0" y1="0" x2="0" y2="1">',
+        '      <stop offset="0%" stop-color="#0F766E"/>',
+        '      <stop offset="100%" stop-color="#031D1C"/>',
+        '    </linearGradient>',
+        '    <linearGradient id="actLeft" x1="0" y1="0" x2="0" y2="1">',
+        '      <stop offset="0%" stop-color="#4B5B73"/>',
+        '      <stop offset="100%" stop-color="#1A2332"/>',
+        '    </linearGradient>',
+        '    <linearGradient id="actRight" x1="0" y1="0" x2="0" y2="1">',
+        '      <stop offset="0%" stop-color="#222E42"/>',
+        '      <stop offset="100%" stop-color="#0C121C"/>',
+        '    </linearGradient>',
+        '    <linearGradient id="shootGrad" x1="0" y1="0" x2="1" y2="0">',
+        f'      <stop offset="0%" stop-color="{WHITE}" stop-opacity="0"/>',
+        f'      <stop offset="100%" stop-color="{WHITE}" stop-opacity="0.85"/>',
+        '    </linearGradient>',
+        '    <linearGradient id="cityReflMint" x1="0" y1="0" x2="0" y2="1">',
+        f'      <stop offset="0%" stop-color="{MINT}" stop-opacity="0.28"/>',
+        f'      <stop offset="100%" stop-color="{MINT}" stop-opacity="0"/>',
+        '    </linearGradient>',
+        '    <linearGradient id="cityReflDark" x1="0" y1="0" x2="0" y2="1">',
+        '      <stop offset="0%" stop-color="#02050A" stop-opacity="0.65"/>',
+        '      <stop offset="100%" stop-color="#02050A" stop-opacity="0"/>',
+        '    </linearGradient>',
+        '    <filter id="peakGlowNight" x="-80%" y="-40%" width="260%" height="180%">',
+        '      <feGaussianBlur stdDeviation="4.5" result="blur"/>',
+        '      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>',
+        '    </filter>',
+        f'    <clipPath id="cardClip"><rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14"/></clipPath>',
         '  </defs>',
         '  <style>',
-        '    @keyframes driftSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }',
-        '    @keyframes driftAlt { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(2.5px); } }',
-        '    @keyframes radarPing { 0% { r: 3; opacity: 0.9; } 100% { r: 12; opacity: 0; } }',
-        '    .wave-a { animation: driftSlow 7s ease-in-out infinite; }',
-        '    .wave-b { animation: driftAlt 8.5s ease-in-out infinite; }',
-        '    .peak-ring { animation: radarPing 2.2s ease-out infinite; }',
+        '    @keyframes beaconNight { 0%, 100% { opacity: 1; } 50% { opacity: 0.22; } }',
+        '    @keyframes ringNight { 0% { r: 2.6; opacity: 0.9; } 100% { r: 10; opacity: 0; } }',
+        '    @keyframes twinkleNight { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.18; } }',
+        '    @keyframes liftNight { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }',
+        '    @keyframes shootStar { 0% { opacity: 0; transform: translate(-48px, -16px); } 12% { opacity: 0.9; } 30% { opacity: 0; transform: translate(56px, 20px); } 100% { opacity: 0; transform: translate(56px, 20px); } }',
+        '    @keyframes moonBreathe { 0%, 100% { opacity: 0.82; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }',
+        '    @keyframes auraBreathe { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }',
+        '    @keyframes winFlicker { 0%, 100% { opacity: 0.86; } 45% { opacity: 0.32; } 60% { opacity: 0.92; } }',
+        '    @keyframes reflShimmer { 0%, 100% { opacity: 0.75; } 50% { opacity: 0.35; } }',
+        '    .beacon-n { animation: beaconNight 1.8s ease-in-out infinite; }',
+        '    .ring-n { animation: ringNight 2.2s ease-out infinite; }',
+        '    .star-n { animation: twinkleNight 3.4s ease-in-out infinite; }',
+        '    .iso-n { animation: liftNight 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }',
+        '    .shoot-star { animation: shootStar 6.5s ease-in-out infinite; }',
+        '    .moon-glow { transform-box: fill-box; transform-origin: center; animation: moonBreathe 5.5s ease-in-out infinite; }',
+        '    .city-aura { animation: auraBreathe 6s ease-in-out infinite; }',
+        '    .win-live { animation: winFlicker 4.8s ease-in-out infinite; }',
+        '    .refl-live { animation: reflShimmer 3.8s ease-in-out infinite; }',
         '  </style>',
         '',
-        '  <!-- Centered Header & Telemetry Subtitle -->',
-        f'  <text x="430" y="22" text-anchor="middle" font-family="{MONO}" font-size="10" font-weight="700" letter-spacing="2" fill="{SLATE}">CONTRIBUTION WAVEFORM • LAST 31 DAYS</text>',
-        f'  <text x="430" y="42" text-anchor="middle" font-family="{MONO}" font-size="11.2" font-weight="700" fill="{MINT}">'
-        f'{total_31:,} Contributions <tspan fill="{SLATE}" font-weight="500">  •  {active_days} Active Days  •  Avg {avg_day:.1f}/day</tspan></text>',
+        '  <!-- Midnight Sky Rounded Canvas -->',
+        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="url(#nightSky)" stroke="{TRACK}" stroke-width="1"/>',
         '',
-        '  <!-- Subtle Floating Topographic Waves -->',
-        f'  <path d="{wave_a}" fill="none" stroke="{SILVER}" stroke-width="0.7" opacity="0.16" class="wave-a"/>',
-        f'  <path d="{wave_b}" fill="none" stroke="{MINT}" stroke-width="0.7" opacity="0.14" class="wave-b"/>',
-        '',
-        '  <!-- Center Horizon Line -->',
-        f'  <line x1="20" y1="{center_y:.1f}" x2="{w - 20}" y2="{center_y:.1f}" stroke="url(#horizon)" stroke-width="1"/>',
-        '',
-        '  <!-- Mirrored Waveform Bars -->',
+        '  <g clip-path="url(#cardClip)">',
+        '  <!-- Twinkling Starfield -->',
     ]
 
-    n = len(days)
-    bar_coords = []
-    for i, (dt_str, cnt) in enumerate(days):
-        x = pad_l + (plot_w * i / max(n - 1, 1))
-        if max_val > 0 and cnt > 0:
+    stars = [
+        (48, 72, 1.0, 0.0), (88, 94, 0.85, 0.6), (124, 64, 1.25, 1.2), (174, 86, 0.8, 1.9),
+        (216, 68, 1.0, 0.4), (264, 98, 0.85, 2.3), (308, 62, 1.15, 0.9), (354, 84, 0.8, 1.5),
+        (398, 66, 1.0, 2.7), (446, 92, 0.9, 0.3), (492, 62, 1.2, 1.1), (542, 82, 0.85, 2.0),
+        (588, 68, 1.0, 0.7), (636, 96, 0.8, 1.6), (682, 64, 1.15, 2.5), (722, 88, 0.85, 0.2),
+        (764, 108, 0.8, 1.4), (824, 72, 1.05, 0.8), (808, 118, 0.75, 2.2), (32, 118, 0.8, 1.7),
+    ]
+    for sx, sy, sr, sd in stars:
+        parts.append(
+            f'  <circle cx="{sx}" cy="{sy}" r="{sr}" fill="{WHITE}" class="star-n" style="animation-delay:{sd:.1f}s"/>'
+        )
+    # Subtle shooting star across the midnight sky
+    parts.append('  <g class="shoot-star">')
+    parts.append('    <line x1="582" y1="64" x2="638" y2="84" stroke="url(#shootGrad)" stroke-width="1.2" stroke-linecap="round"/>')
+    parts.append(f'    <circle cx="638" cy="84" r="1.5" fill="{WHITE}"/>')
+    parts.append('  </g>')
+
+    # Glowing crescent moon in upper right sky
+    parts.extend([
+        '  <circle cx="792" cy="78" r="26" fill="url(#moonGlow)" class="moon-glow"/>',
+        f'  <path d="M 790,66 A 11,11 0 1,0 803,81 A 8.6,8.6 0 1,1 790,66 Z" fill="{WHITE}" opacity="0.86"/>',
+        '',
+        '  <!-- Soft Midnight City Aura behind peak tower -->',
+        f'  <ellipse cx="{peak_cx:.1f}" cy="{base_y - 54:.1f}" rx="235" ry="86" fill="url(#cityAura)" class="city-aura"/>',
+        '',
+        '  <!-- Distant Background Night Skyline Shadow Silhouette -->',
+    ])
+
+    bg_heights = [28, 42, 24, 52, 34, 30, 56, 38, 26, 46, 32, 54, 28, 40, 24, 48, 34, 42, 30, 50, 26, 36]
+    bg_w = plot_w / len(bg_heights)
+    for bi, bh in enumerate(bg_heights):
+        bx = pad_l - 8 + bi * bg_w
+        parts.append(
+            f'  <rect x="{bx:.1f}" y="{base_y - bh - 4:.1f}" width="{bg_w - 1.5:.1f}" height="{bh + 4:.1f}" '
+            f'fill="#070C14" opacity="0.72"/>'
+        )
+
+    # Clean UI Header Bar
+    parts.extend([
+        '',
+        '  <!-- UI Header Bar: Left Title + Right KPI Pills -->',
+        f'  <circle cx="34" cy="25" r="3" fill="{MINT}" class="beacon-n"/>',
+        f'  <text x="45" y="29" font-family="{SANS}" font-size="14" font-weight="700" fill="{WHITE}">Contribution Skyline</text>',
+        f'  <rect x="190" y="16" width="76" height="17" rx="8.5" fill="#131D2A" stroke="{TRACK}" stroke-width="0.9"/>',
+        f'  <text x="228" y="27.5" text-anchor="middle" font-family="{MONO}" font-size="8" font-weight="700" letter-spacing="0.6" fill="{SLATE}">LAST 31 DAYS</text>',
+        '',
+        f'  <rect x="526" y="13" width="102" height="24" rx="7" fill="#0E1722" stroke="{TRACK}" stroke-width="0.9"/>',
+        f'  <text x="538" y="28.5" font-family="{MONO}" font-size="10.2" font-weight="800" fill="{MINT}">{total_31:,} <tspan fill="{SLATE}" font-size="8.4" font-weight="600">TOTAL</tspan></text>',
+        f'  <rect x="636" y="13" width="96" height="24" rx="7" fill="#0E1722" stroke="{TRACK}" stroke-width="0.9"/>',
+        f'  <text x="648" y="28.5" font-family="{MONO}" font-size="10.2" font-weight="800" fill="{WHITE}">{active_days} <tspan fill="{SLATE}" font-size="8.4" font-weight="600">ACTIVE</tspan></text>',
+        f'  <rect x="740" y="13" width="90" height="24" rx="7" fill="#0E1722" stroke="{TRACK}" stroke-width="0.9"/>',
+        f'  <text x="752" y="28.5" font-family="{MONO}" font-size="10.2" font-weight="800" fill="{WHITE}">{avg_day:.1f} <tspan fill="{SLATE}" font-size="8.4" font-weight="600">/DAY</tspan></text>',
+        f'  <line x1="28" y1="48" x2="{w - 28}" y2="48" stroke="{TRACK}" stroke-width="0.9" opacity="0.8"/>',
+    ])
+
+    # 3D Isometric Ground Platform Deck
+    deck_fl_x, deck_fl_y = pad_l - 16, base_y + 5
+    deck_fr_x, deck_fr_y = pad_l + plot_w + 18, base_y + 5
+    deck_br_x, deck_br_y = deck_fr_x + 20, deck_fr_y - 15
+    deck_bl_x, deck_bl_y = deck_fl_x + 20, deck_fl_y - 15
+    parts.extend([
+        '',
+        '  <!-- 3D Night Ground Deck -->',
+        f'  <polygon points="{deck_fl_x:.1f},{deck_fl_y:.1f} {deck_fr_x:.1f},{deck_fr_y:.1f} {deck_br_x:.1f},{deck_br_y:.1f} {deck_bl_x:.1f},{deck_bl_y:.1f}" fill="url(#deckTop)" stroke="{TRACK}" stroke-width="0.9"/>',
+        f'  <polygon points="{deck_fl_x:.1f},{deck_fl_y:.1f} {deck_fr_x:.1f},{deck_fr_y:.1f} {deck_fr_x:.1f},{deck_fr_y + 6:.1f} {deck_fl_x:.1f},{deck_fl_y + 6:.1f}" fill="#05090F" stroke="{TRACK}" stroke-width="0.7"/>',
+        f'  <line x1="{deck_fl_x:.1f}" y1="{deck_fl_y:.1f}" x2="{deck_fr_x:.1f}" y2="{deck_fr_y:.1f}" stroke="url(#deckEdge)" stroke-width="1.3"/>',
+        '',
+        '  <!-- Reflected City Night Shadow Under Platform -->',
+    ])
+
+    # Cast inverted city shadow / night reflection beneath the deck edge
+    for i in range(n):
+        _, cnt = days[i]
+        cx = pad_l + i * step_x
+        if cnt > 0 and max_val > 0:
             norm = cnt / float(max_val)
-            blended = 0.45 * norm + 0.55 * math.sqrt(norm)
-            half_h = max(4.2, blended * max_half_h)
-        else:
-            half_h = 2.6
-
-        if i == peak_idx and cnt > 0:
-            color, sw, op = MINT, 4.4, "1"
-        elif cnt > 0 and max_val > 0 and cnt >= max_val * 0.15:
-            color, sw, op = WHITE, 3.0, "0.95"
-        elif cnt > 0:
-            color, sw, op = SILVER, 2.8, "0.78"
-        else:
-            color, sw, op = SLATE_BAR, 2.6, "0.65"
-
-        # Faint vertical alignment guide connecting active bar straight to its exact date below
-        if cnt > 0:
-            guide_op = "0.45" if i == peak_idx else "0.18"
+            rh = min(28.0, (0.42 * norm + 0.58 * math.sqrt(norm)) * 28.0)
+            r_fill = "url(#cityReflMint)" if i == peak_idx else "url(#cityReflDark)"
             parts.append(
-                f'  <line x1="{x:.1f}" y1="{center_y + half_h + 2:.1f}" x2="{x:.1f}" y2="{axis_y - 2:.1f}" '
-                f'stroke="{MINT}" stroke-width="0.7" stroke-dasharray="2 3" opacity="{guide_op}"/>'
+                f'  <rect x="{cx - w_half:.1f}" y="{deck_fl_y + 6:.1f}" width="{w_half * 2:.1f}" height="{rh:.1f}" rx="1" fill="{r_fill}" class="refl-live" style="animation-delay:{(i % 5) * 0.4:.1f}s"/>'
             )
 
-        parts.append(
-            f'  <line x1="{x:.1f}" y1="{center_y - half_h:.1f}" x2="{x:.1f}" y2="{center_y + half_h:.1f}" '
-            f'stroke="{color}" stroke-width="{sw}" stroke-linecap="round" opacity="{op}"/>'
-        )
-        bar_coords.append((x, center_y - half_h, dt_str, cnt))
-
-    # Smart Peak Highlight Label
-    if max_val > 0:
-        px, py, pdt, pcnt = bar_coords[peak_idx]
-        p_obj = parsed_dates[peak_idx]
-        p_label = p_obj.strftime("%d %b") if p_obj else pdt[-5:]
-        parts.append('')
-        parts.append('  <!-- Peak Highlight Label -->')
-        parts.append(f'  <circle cx="{px:.1f}" cy="{py - 2:.1f}" r="3" fill="none" stroke="{MINT}" stroke-width="1.2" class="peak-ring"/>')
-        parts.append(f'  <circle cx="{px:.1f}" cy="{py - 2:.1f}" r="3" fill="{MINT}"/>')
-        if peak_idx > n * 0.65:
-            parts.append(
-                f'  <text x="{px - 12:.1f}" y="{py + 1.5:.1f}" text-anchor="end" font-family="{MONO}" '
-                f'font-size="9.5" font-weight="700" fill="{MINT}">Peak: {pcnt} • {p_label}</text>'
-            )
-        else:
-            parts.append(
-                f'  <text x="{px + 12:.1f}" y="{py + 1.5:.1f}" font-family="{MONO}" '
-                f'font-size="9.5" font-weight="700" fill="{MINT}">Peak: {pcnt} • {p_label}</text>'
-            )
-
-    # 1:1 Aligned Daily Axis directly below each waveform bar
     parts.append('')
-    parts.append('  <!-- 1:1 Aligned Daily Ticks & Date Numbers -->')
-    for i, ((px, _, _, cnt), dt_obj) in enumerate(zip(bar_coords, parsed_dates)):
-        day_lbl = dt_obj.strftime("%d") if dt_obj else days[i][0][-2:]
+    parts.append('  <!-- Extruded 3D Isometric Night Skyline Towers -->')
+    zero_profile = [8, 12, 7, 11, 14, 9, 13, 8, 11, 10, 7, 13, 9, 12, 8, 11, 14, 9, 12, 7, 10]
+
+    for i in range(n - 1, -1, -1):
+        dt_str, cnt = days[i]
+        cx = pad_l + i * step_x
         is_peak = i == peak_idx and cnt > 0
-        if is_peak:
-            t_col, t_h, txt_col, f_sz, f_wt = MINT, 5.5, MINT, "9.0", "800"
-        elif cnt > 0:
-            t_col, t_h, txt_col, f_sz, f_wt = MINT, 4.2, WHITE, "8.4", "700"
+        delay = 0.01 * i
+
+        if cnt > 0 and max_val > 0:
+            norm = cnt / float(max_val)
+            blended = 0.42 * norm + 0.58 * math.sqrt(norm)
+            bh = max(26.0, blended * max_b_h)
+
+            # Diagonal cast city shadow across the platform toward bottom-right
+            parts.append(
+                f'  <polygon points="{cx + w_half:.1f},{base_y:.1f} {cx + w_half + min(22.0, bh * 0.24):.1f},{base_y + 4.5:.1f} '
+                f'{cx + w_half + min(28.0, bh * 0.28):.1f},{base_y - 2.5:.1f} {cx + w_half + depth_dx:.1f},{base_y - depth_dy:.1f}" '
+                f'fill="#020408" opacity="0.58"/>'
+            )
+
+            if is_peak:
+                box_svg, (_, __, ___, ____, fl_x, fl_y, fr_x, fr_y, br_x, br_y, bl_x, bl_y) = iso_box(
+                    cx, base_y, w_half + 1.1, depth_dx + 1.0, depth_dy + 0.8, bh,
+                    top_fill="#A7F3D0", left_fill="url(#peakLeft)", right_fill="url(#peakRight)",
+                    stroke="#064E3B", sw=0.7
+                )
+                parts.append(f'  <g class="iso-n" filter="url(#peakGlowNight)" style="animation-delay:{delay:.3f}s">')
+                parts.extend(box_svg)
+
+                win_rows = int((bh - 12) / 9.4)
+                for wr in range(win_rows):
+                    wy = base_y - bh + 7 + wr * 9.4
+                    for ci, wc in enumerate((-5.6, -1.6, 2.4)):
+                        parts.append(
+                            f'    <rect x="{cx + wc:.1f}" y="{wy + ci * 0.42:.1f}" width="2.6" height="4.0" rx="0.4" '
+                            f'fill="#ECFDF5" opacity="0.92"/>'
+                        )
+                    if wr % 2 == 0:
+                        parts.append(
+                            f'    <polygon points="{fr_x + 2.0:.1f},{wy + 0.5:.1f} {fr_x + 5.2:.1f},{wy - 2.0:.1f} '
+                            f'{fr_x + 5.2:.1f},{wy + 1.8:.1f} {fr_x + 2.0:.1f},{wy + 4.3:.1f}" '
+                            f'fill="{MINT}" opacity="0.48"/>'
+                        )
+
+                crown_svg, (__, ___, ____, _____, cfl_x, cfl_y, cfr_x, cfr_y, cbr_x, cbr_y, cbl_x, cbl_y) = iso_box(
+                    cx + 1.7, fl_y - 1.2, 5.5, 5.2, 4.2, 11.5,
+                    top_fill=WHITE, left_fill=MINT, right_fill="#0F766E",
+                    stroke="#065F46", sw=0.6
+                )
+                parts.extend(crown_svg)
+
+                tip_x = (cfl_x + cbr_x) / 2.0
+                tip_y = (cfl_y + cbr_y) / 2.0
+                parts.append(
+                    f'    <line x1="{tip_x:.1f}" y1="{tip_y:.1f}" x2="{tip_x:.1f}" y2="{tip_y - 13:.1f}" '
+                    f'stroke="{MINT}" stroke-width="1.3" stroke-linecap="round"/>'
+                )
+                parts.append(f'    <circle cx="{tip_x:.1f}" cy="{tip_y - 14.5:.1f}" r="2.6" fill="none" stroke="{MINT}" stroke-width="1.1" class="ring-n"/>')
+                parts.append(f'    <circle cx="{tip_x:.1f}" cy="{tip_y - 14.5:.1f}" r="2.6" fill="{MINT}" class="beacon-n"/>')
+                parts.append('  </g>')
+
+                pill_w = 104.0
+                px = cx - pill_w - 22.0 if peak_idx > n * 0.65 else cx + 26.0
+                py = tip_y - 24.0
+                lx_end = px + pill_w if peak_idx > n * 0.65 else px
+                parts.append(
+                    f'  <line x1="{tip_x:.1f}" y1="{tip_y - 14.5:.1f}" x2="{lx_end:.1f}" y2="{py + 9.5:.1f}" '
+                    f'stroke="{MINT}" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.65"/>'
+                )
+                parts.append(
+                    f'  <rect x="{px:.1f}" y="{py:.1f}" width="{pill_w:.1f}" height="19" rx="6" '
+                    f'fill="#0B141D" stroke="{MINT}" stroke-width="0.95"/>'
+                )
+                parts.append(
+                    f'  <text x="{px + pill_w / 2:.1f}" y="{py + 12.6:.1f}" text-anchor="middle" font-family="{MONO}" '
+                    f'font-size="8.4" font-weight="800" fill="{MINT}">PEAK {cnt} • {peak_lbl}</text>'
+                )
+            else:
+                is_high = cnt >= max_val * 0.15
+                top_f = WHITE if is_high else SILVER
+                win_c = MINT if is_high else "#FDE68A"  # warm subtle night apartment window glow
+                box_svg, (_, __, ___, ____, fl_x, fl_y, fr_x, fr_y, br_x, br_y, bl_x, bl_y) = iso_box(
+                    cx, base_y, w_half, depth_dx, depth_dy, bh,
+                    top_fill=top_f, left_fill="url(#actLeft)", right_fill="url(#actRight)",
+                    stroke="#0A101A", sw=0.6
+                )
+                parts.append(f'  <g class="iso-n" style="animation-delay:{delay:.3f}s">')
+                parts.extend(box_svg)
+                win_rows = int((bh - 10) / 9.0)
+                for wr in range(win_rows):
+                    wy = base_y - bh + 6 + wr * 9.0
+                    for ci, wc in enumerate((-5.2, -0.4)):
+                        if (i + wr + ci) % 3 == 0:
+                            continue
+                        win_attr = f' class="win-live" style="animation-delay:{((i + wr) % 7) * 0.6:.1f}s"' if (i + wr + ci) % 4 == 0 else ""
+                        parts.append(
+                            f'    <rect x="{cx + wc:.1f}" y="{wy + ci * 0.6:.1f}" width="2.8" height="3.8" rx="0.4" '
+                            f'fill="{win_c}" opacity="0.82"{win_attr}/>'
+                        )
+                    if (i + wr) % 2 == 0:
+                        parts.append(
+                            f'    <polygon points="{fr_x + 1.8:.1f},{wy + 0.5:.1f} {fr_x + 4.8:.1f},{wy - 1.8:.1f} '
+                            f'{fr_x + 4.8:.1f},{wy + 1.8:.1f} {fr_x + 1.8:.1f},{wy + 4.1:.1f}" '
+                            f'fill="{win_c}" opacity="0.32"/>'
+                        )
+                parts.append('  </g>')
         else:
-            t_col, t_h, txt_col, f_sz, f_wt = SLATE_BAR, 2.5, SLATE_MID, "7.9", "500"
+            bh = zero_profile[i % len(zero_profile)]
+            box_svg, _ = iso_box(
+                cx, base_y, w_half, depth_dx, depth_dy, bh,
+                top_fill="#222C3D", left_fill="#161F2D", right_fill="#0E141E",
+                stroke="#080C14", sw=0.55
+            )
+            parts.append('  <g>')
+            parts.extend(box_svg)
+            parts.append('  </g>')
 
-        parts.append(f'  <line x1="{px:.1f}" y1="{axis_y:.1f}" x2="{px:.1f}" y2="{axis_y + t_h:.1f}" stroke="{t_col}" stroke-width="1"/>')
-        parts.append(
-            f'  <text x="{px:.1f}" y="{axis_y + 17:.1f}" text-anchor="middle" font-family="{MONO}" '
-            f'font-size="{f_sz}" font-weight="{f_wt}" fill="{txt_col}">{day_lbl}</text>'
-        )
-
-    # Grouped Month Span Labels underneath
-    groups = []
-    for i, dt_obj in enumerate(parsed_dates):
-        key = dt_obj.strftime("%b %Y").upper() if dt_obj else ""
-        if not groups or groups[-1][0] != key:
-            groups.append([key, i, i])
-        else:
-            groups[-1][2] = i
-
+    # Clean 5-day interval dates
     parts.append('')
-    parts.append('  <!-- Grouped Month Span Labels -->')
-    for key, s_idx, e_idx in groups:
-        if not key:
-            continue
-        sx = bar_coords[s_idx][0] - 8.0
-        ex = bar_coords[e_idx][0] + 8.0
-        mx = (sx + ex) / 2.0
-        parts.append(f'  <line x1="{sx:.1f}" y1="{axis_y + 24:.1f}" x2="{ex:.1f}" y2="{axis_y + 24:.1f}" stroke="{TRACK}" stroke-width="1"/>')
-        parts.append(f'  <line x1="{sx:.1f}" y1="{axis_y + 21:.1f}" x2="{sx:.1f}" y2="{axis_y + 24:.1f}" stroke="{TRACK}" stroke-width="1"/>')
-        parts.append(f'  <line x1="{ex:.1f}" y1="{axis_y + 21:.1f}" x2="{ex:.1f}" y2="{axis_y + 24:.1f}" stroke="{TRACK}" stroke-width="1"/>')
-        parts.append(
-            f'  <text x="{mx:.1f}" y="{axis_y + 36:.1f}" text-anchor="middle" font-family="{MONO}" '
-            f'font-size="8.0" font-weight="700" letter-spacing="1.4" fill="{SLATE}">{key}</text>'
-        )
+    parts.append('  <!-- Clean 5-Day Interval Date Axis -->')
+    for i, dt_obj in enumerate(parsed_dates):
+        if i % 5 == 0 or i == n - 1:
+            cx = pad_l + i * step_x
+            lbl = dt_obj.strftime("%d %b") if dt_obj else days[i][0][-5:]
+            parts.append(f'  <line x1="{cx:.1f}" y1="{deck_fl_y + 6:.1f}" x2="{cx:.1f}" y2="{deck_fl_y + 10:.1f}" stroke="{SLATE_MID}" stroke-width="0.9"/>')
+            parts.append(
+                f'  <text x="{cx:.1f}" y="{deck_fl_y + 23:.1f}" text-anchor="middle" font-family="{MONO}" '
+                f'font-size="9.2" fill="{SLATE}">{lbl}</text>'
+            )
 
-    parts.append('</svg>')
+    # Clear Bottom UX Legend
+    ly = h - 14
+    parts.extend([
+        '',
+        '  <!-- Minimal Scannable Legend -->',
+        f'  <rect x="652" y="{ly - 2.5:.1f}" width="8" height="8" rx="2" fill="#222C3D"/>',
+        f'  <text x="665" y="{ly + 4.5:.1f}" font-family="{MONO}" font-size="8.0" fill="{SLATE_MID}">Inactive</text>',
+        f'  <rect x="716" y="{ly - 2.5:.1f}" width="8" height="8" rx="2" fill="{SILVER}"/>',
+        f'  <text x="729" y="{ly + 4.5:.1f}" font-family="{MONO}" font-size="8.0" fill="{SLATE_MID}">Active</text>',
+        f'  <rect x="774" y="{ly - 2.5:.1f}" width="8" height="8" rx="2" fill="{MINT}"/>',
+        f'  <text x="787" y="{ly + 4.5:.1f}" font-family="{MONO}" font-size="8.0" fill="{MINT}">Peak</text>',
+        '  </g>',
+        '</svg>',
+    ])
     return "\n".join(parts)
 
 def main():
