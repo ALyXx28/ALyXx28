@@ -12,7 +12,7 @@ PLACEHOLDER = os.environ.get("PLACEHOLDER") == "1"
 OUT = os.environ.get("OUT_DIR", "profile")
 DATA_FILE = os.environ.get("STATS_DATA_FILE", "")
 
-# Topografi Minimalis Palette (transparent canvas, blends with GitHub Dark)
+# Topografi Minimalis Palette (transparent canvas, blends seamlessly with GitHub Dark)
 WHITE = "#F8FAFC"
 MINT = "#6EE7B7"
 SILVER = "#CBD5E1"
@@ -65,11 +65,93 @@ def safe_count(path, extra_headers=None):
         return 0
 
 
-def get_contributions():
+def fmt_short_date(dt_str):
+    try:
+        return datetime.strptime(dt_str, "%Y-%m-%d").strftime("%b %d, %Y")
+    except Exception:
+        return dt_str
+
+
+def fmt_range_compact(start_str, end_str):
+    if not start_str or not end_str:
+        return "-"
+    try:
+        s = datetime.strptime(start_str, "%Y-%m-%d")
+        e = datetime.strptime(end_str, "%Y-%m-%d")
+        if s.year == e.year:
+            return f"{s.strftime('%b %d')} – {e.strftime('%b %d, %Y')}"
+        return f"{s.strftime('%b %d, %Y')} – {e.strftime('%b %d, %Y')}"
+    except Exception:
+        return f"{start_str} – {end_str}"
+
+
+def compute_streaks(all_days):
+    # Sort chronologically and deduplicate by date
+    by_date = {}
+    for dt_str, cnt in all_days:
+        by_date[dt_str] = max(by_date.get(dt_str, 0), int(cnt))
+    ordered = sorted(by_date.items(), key=lambda kv: kv[0])
+
+    total = sum(c for _, c in ordered)
+    first_active = next((dt for dt, c in ordered if c > 0), ordered[0][0] if ordered else "")
+
+    longest = 0
+    longest_start = ""
+    longest_end = ""
+    cur_run = 0
+    cur_start = ""
+
+    for dt_str, cnt in ordered:
+        if cnt > 0:
+            if cur_run == 0:
+                cur_start = dt_str
+            cur_run += 1
+            if cur_run >= longest:
+                longest = cur_run
+                longest_start = cur_start
+                longest_end = dt_str
+        else:
+            cur_run = 0
+
+    # Current streak: allow today to have 0 commits if yesterday had commits
+    today_str = datetime.utcnow().strftime("%Y-%m-%d")
+    current = 0
+    current_start = ""
+    current_end = ""
+    idx = len(ordered) - 1
+    if idx >= 0 and ordered[idx][0] == today_str and ordered[idx][1] == 0:
+        idx -= 1
+    while idx >= 0 and ordered[idx][1] > 0:
+        if current == 0:
+            current_end = ordered[idx][0]
+        current_start = ordered[idx][0]
+        current += 1
+        idx -= 1
+
+    return {
+        "total": total,
+        "total_range": f"{fmt_short_date(first_active)} – Present" if first_active else "Present",
+        "current": current,
+        "current_range": fmt_range_compact(current_start, current_end) if current > 0 else "No active streak",
+        "longest": longest,
+        "longest_range": fmt_range_compact(longest_start, longest_end) if longest > 0 else "-",
+    }
+
+
+def get_contribution_history(created_at=None):
+    all_days = []
+    now_year = datetime.utcnow().year
+    start_year = now_year
+    if created_at:
+        try:
+            start_year = int(created_at[:4])
+        except Exception:
+            start_year = now_year
+
     query = """
-    query($login: String!) {
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
-        contributionsCollection {
+        contributionsCollection(from: $from, to: $to) {
           contributionCalendar {
             weeks {
               contributionDays {
@@ -83,14 +165,35 @@ def get_contributions():
     }
     """
     try:
-        res = graphql(query, {"login": USER})
-        weeks = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
-        days = [(d["date"], int(d["contributionCount"])) for w in weeks for d in w["contributionDays"]]
-        return days[-31:]
+        for yr in range(start_year, now_year + 1):
+            res = graphql(
+                query,
+                {
+                    "login": USER,
+                    "from": f"{yr}-01-01T00:00:00Z",
+                    "to": f"{yr}-12-31T23:59:59Z",
+                },
+            )
+            weeks = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+            for w in weeks:
+                for d in w["contributionDays"]:
+                    all_days.append((d["date"], int(d["contributionCount"])))
     except Exception as exc:
         print(f"[warn] GraphQL contributions fetch failed: {exc}", file=sys.stderr)
+
+    if not all_days:
         today = datetime.utcnow().date()
-        return [((today - timedelta(days=30 - i)).strftime("%Y-%m-%d"), 0) for i in range(31)]
+        all_days = [((today - timedelta(days=30 - i)).strftime("%Y-%m-%d"), 0) for i in range(31)]
+
+    # Deduplicate and keep sorted
+    by_date = {}
+    for dt_str, cnt in all_days:
+        by_date[dt_str] = max(by_date.get(dt_str, 0), int(cnt))
+    ordered = sorted(by_date.items(), key=lambda kv: kv[0])
+    # Trim any future dates returned by the year-end window
+    today_str = datetime.utcnow().strftime("%Y-%m-%d")
+    ordered = [(dt, c) for dt, c in ordered if dt <= today_str] or ordered[-31:]
+    return ordered[-31:], compute_streaks(ordered)
 
 
 def collect():
@@ -122,6 +225,7 @@ def collect():
         extra_headers={"Accept": "application/vnd.github.cloak-preview+json"},
     )
     prs = safe_count("/search/issues?q=author:%s+type:pr&per_page=1" % USER)
+    days_31, streak = get_contribution_history(profile.get("created_at"))
 
     return {
         "stars": stars,
@@ -130,7 +234,8 @@ def collect():
         "followers": int(profile.get("followers", 0)),
         "repos": int(profile.get("public_repos", len(own))),
         "langs": langs,
-        "days": get_contributions(),
+        "days": days_31,
+        "streak": streak,
     }
 
 
@@ -151,11 +256,128 @@ def semi_arc_path(cx, cy, r, ratio=1.0):
     ratio = max(0.0, min(1.0, ratio))
     if ratio <= 0.001:
         return ""
-    # Semi-circle runs from left (180°) clockwise over the top to right (0°)
     start_x, start_y = cx - r, cy
     end_deg = 180.0 - 180.0 * ratio
     end_x, end_y = arc_point(cx, cy, r, end_deg)
     return f"M {start_x:.2f},{start_y:.2f} A {r:.2f},{r:.2f} 0 0,1 {end_x:.2f},{end_y:.2f}"
+
+
+def make_sine_wave(width, base_y, amp, freq, phase, steps=86):
+    pts = []
+    for i in range(steps + 1):
+        x = (width * i) / steps
+        y = base_y + amp * math.sin((i / steps) * freq * 2.0 * math.pi + phase)
+        pts.append(f"{'M' if i == 0 else 'L'} {x:.1f},{y:.1f}")
+    return " ".join(pts)
+
+
+def streak_svg(d):
+    st = (d or {}).get("streak")
+    if st is None:
+        total_str, total_rng = "-", "–"
+        cur_val, cur_str, cur_rng = 0, "-", "–"
+        lng_val, lng_str, lng_rng = 0, "-", "–"
+    else:
+        total_str = fmt_num(int(st.get("total", 0)))
+        total_rng = escape(str(st.get("total_range", "–")))
+        cur_val = int(st.get("current", 0))
+        cur_str = str(cur_val)
+        cur_rng = escape(str(st.get("current_range", "–")))
+        lng_val = int(st.get("longest", 0))
+        lng_str = str(lng_val)
+        lng_rng = escape(str(st.get("longest_range", "–")))
+
+    ratio = min(cur_val / max(lng_val, 1), 1.0) if lng_val > 0 else 0.0
+    r_hero = 46.0
+    circ = 2.0 * math.pi * r_hero
+    ring_offset = circ * (1.0 - max(ratio, 0.08 if cur_val > 0 else 0.0))
+    bar_w = 136.0
+    bar_fill = bar_w * ratio
+    is_pb = cur_val > 0 and cur_val >= lng_val
+    badge_txt = "PERSONAL BEST" if is_pb else f"{int(round(ratio * 100))}% OF BEST"
+
+    wave_a = make_sine_wave(860, 96, 11.0, 1.6, 0.4)
+    wave_b = make_sine_wave(860, 96, 7.5, 1.6, 3.6)
+
+    parts = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="860" height="176" viewBox="0 0 860 176">',
+        '  <defs>',
+        '    <linearGradient id="stRing" x1="0" y1="0" x2="1" y2="1">',
+        f'      <stop offset="0%" stop-color="{WHITE}"/>',
+        f'      <stop offset="100%" stop-color="{MINT}"/>',
+        '    </linearGradient>',
+        '    <linearGradient id="stLineL" x1="0" y1="0" x2="1" y2="0">',
+        f'      <stop offset="0%" stop-color="{SILVER}" stop-opacity="0"/>',
+        f'      <stop offset="100%" stop-color="{SILVER}" stop-opacity="0.45"/>',
+        '    </linearGradient>',
+        '    <linearGradient id="stLineR" x1="0" y1="0" x2="1" y2="0">',
+        f'      <stop offset="0%" stop-color="{SILVER}" stop-opacity="0.45"/>',
+        f'      <stop offset="100%" stop-color="{SILVER}" stop-opacity="0"/>',
+        '    </linearGradient>',
+        '    <linearGradient id="waveFade" x1="0" y1="0" x2="1" y2="0">',
+        f'      <stop offset="0%" stop-color="{SILVER}" stop-opacity="0"/>',
+        f'      <stop offset="25%" stop-color="{SILVER}" stop-opacity="0.22"/>',
+        f'      <stop offset="75%" stop-color="{MINT}" stop-opacity="0.22"/>',
+        f'      <stop offset="100%" stop-color="{MINT}" stop-opacity="0"/>',
+        '    </linearGradient>',
+        '  </defs>',
+        '  <style>',
+        f'    @keyframes drawStRing {{ from {{ stroke-dashoffset: {circ:.2f}; }} to {{ stroke-dashoffset: {ring_offset:.2f}; }} }}',
+        '    @keyframes pulseSt { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }',
+        '    @keyframes flameBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }',
+        '    @keyframes driftStA { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }',
+        '    @keyframes driftStB { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(2px); } }',
+        f'    .st-ring {{ stroke-dasharray: {circ:.2f}; stroke-dashoffset: {ring_offset:.2f}; animation: drawStRing 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards; }}',
+        '    .st-dot { animation: pulseSt 2.3s ease-in-out infinite; }',
+        '    .st-flame { animation: flameBob 2.6s ease-in-out infinite; }',
+        '    .st-wa { animation: driftStA 7.5s ease-in-out infinite; }',
+        '    .st-wb { animation: driftStB 9s ease-in-out infinite; }',
+        '  </style>',
+        '',
+        '  <!-- Subtle Floating Topographic Contour Horizon -->',
+        f'  <path d="{wave_a}" fill="none" stroke="url(#waveFade)" stroke-width="0.9" class="st-wa"/>',
+        f'  <path d="{wave_b}" fill="none" stroke="url(#waveFade)" stroke-width="0.7" opacity="0.7" class="st-wb"/>',
+        '',
+        '  <!-- Minimal Eyebrow Header with Fading Hairlines -->',
+        f'  <line x1="40" y1="20" x2="322" y2="20" stroke="url(#stLineL)" stroke-width="1"/>',
+        f'  <line x1="538" y1="20" x2="820" y2="20" stroke="url(#stLineR)" stroke-width="1"/>',
+        f'  <circle cx="346" cy="20" r="2.6" fill="{MINT}" class="st-dot"/>',
+        f'  <text x="436" y="23.5" text-anchor="middle" font-family="{MONO}" font-size="9.6" font-weight="700" letter-spacing="2.2" fill="{SLATE}">CONTRIBUTION STREAK</text>',
+        '',
+        '  <!-- Left Metric: Total Contributions (floating, open) -->',
+        f'  <line x1="68" y1="68" x2="68" y2="122" stroke="{MINT}" stroke-width="2" stroke-linecap="round" opacity="0.8"/>',
+        f'  <text x="86" y="101" font-family="{MONO}" font-size="38" font-weight="800" fill="{WHITE}">{total_str}</text>',
+        f'  <text x="86" y="121" font-family="{MONO}" font-size="9.2" font-weight="700" letter-spacing="1.6" fill="{MINT}">TOTAL CONTRIBUTIONS</text>',
+        f'  <text x="86" y="139" font-family="{MONO}" font-size="9.6" fill="{SLATE}">{total_rng}</text>',
+        '',
+        '  <!-- Subtle Vertical Hairline Separators -->',
+        f'  <line x1="304" y1="54" x2="304" y2="146" stroke="{TRACK}" stroke-width="1"/>',
+        f'  <line x1="556" y1="54" x2="556" y2="146" stroke="{TRACK}" stroke-width="1"/>',
+        '',
+        '  <!-- Center Focal Compass: Current Streak -->',
+        f'  <circle cx="430" cy="92" r="56" fill="none" stroke="{SILVER}" stroke-width="0.7" stroke-dasharray="2 5" opacity="0.28"/>',
+        f'  <circle cx="430" cy="92" r="{r_hero:.0f}" fill="none" stroke="{TRACK}" stroke-width="6"/>',
+        f'  <circle cx="430" cy="92" r="{r_hero:.0f}" fill="none" stroke="url(#stRing)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 430 92)" class="st-ring"/>',
+        '  <g class="st-flame">',
+        f'    <circle cx="430" cy="46" r="10" fill="#0D1117"/>',
+        f'    <path d="M 430,38.5 C 433.2,42.2 435.5,45.2 435.5,48.1 C 435.5,51.2 433.1,53.3 430,53.3 C 426.9,53.3 424.5,51.2 424.5,48.1 C 424.5,46.0 425.7,44.0 427.1,42.4 C 427.2,44.2 428.3,45.0 429.2,44.1 C 429.8,42.2 429.8,40.3 430,38.5 Z" fill="{MINT}"/>',
+        '  </g>',
+        f'  <text x="430" y="99" text-anchor="middle" font-family="{MONO}" font-size="33" font-weight="800" fill="{WHITE}">{cur_str}</text>',
+        f'  <text x="430" y="114" text-anchor="middle" font-family="{MONO}" font-size="8.2" font-weight="700" letter-spacing="1.6" fill="{MINT}">DAYS</text>',
+        f'  <text x="430" y="156" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="700" letter-spacing="1.5" fill="{WHITE}">CURRENT STREAK</text>',
+        f'  <text x="430" y="170" text-anchor="middle" font-family="{MONO}" font-size="9" fill="{SLATE}">{cur_rng}</text>',
+        '',
+        '  <!-- Right Metric: Longest Streak + Progress Comparison Bar -->',
+        f'  <text x="774" y="101" text-anchor="end" font-family="{MONO}" font-size="38" font-weight="800" fill="{WHITE}">{lng_str}</text>',
+        f'  <text x="774" y="121" text-anchor="end" font-family="{MONO}" font-size="9.2" font-weight="700" letter-spacing="1.6" fill="{SILVER}">LONGEST STREAK</text>',
+        f'  <text x="774" y="139" text-anchor="end" font-family="{MONO}" font-size="9.6" fill="{SLATE}">{lng_rng}</text>',
+        f'  <rect x="{774 - bar_w:.0f}" y="150" width="{bar_w:.0f}" height="3" rx="1.5" fill="{TRACK}"/>',
+        f'  <rect x="{774 - bar_w:.0f}" y="150" width="{bar_fill:.1f}" height="3" rx="1.5" fill="{MINT}"/>',
+        f'  <text x="774" y="166" text-anchor="end" font-family="{MONO}" font-size="7.8" font-weight="700" letter-spacing="1.3" fill="{MINT if is_pb else SLATE_MID}">{badge_txt}</text>',
+        f'  <line x1="792" y1="68" x2="792" y2="122" stroke="{SILVER}" stroke-width="2" stroke-linecap="round" opacity="0.5"/>',
+        '</svg>',
+    ]
+    return "\n".join(parts)
 
 
 def stats_svg(d):
@@ -165,7 +387,6 @@ def stats_svg(d):
     prs = None if d is None else int(d.get("prs", 0))
     followers = None if d is None else int(d.get("followers", 0))
 
-    # Scale semicircle gauge gracefully (full at 20 public repos, min 8% when > 0)
     if repos is None or repos == 0:
         gauge_ratio = 0.0
     else:
@@ -183,7 +404,6 @@ def stats_svg(d):
         (354, "FOLLOWERS", fmt_num(followers)),
     ]
 
-    # Subtle topographic contour ticks along the outer rim (every 30 deg)
     ticks = []
     for deg in (0, 30, 60, 90, 120, 150, 180):
         x1, y1 = arc_point(210.0, 120.0, 84.0, deg)
@@ -283,7 +503,6 @@ def langs_svg(d):
         max_pct = max(p for _, p, _ in items)
         for i, (name, pct, color) in enumerate(items):
             r = radii[i]
-            # Normalize visually so the #1 language fills ~92% of the semicircle
             ratio = max(0.02, min(0.96, (pct / max_pct) * 0.92))
             arc_len = math.pi * r * ratio
             full_len = math.pi * r
@@ -359,15 +578,6 @@ def langs_svg(d):
     return "\n".join(parts)
 
 
-def make_sine_wave(width, base_y, amp, freq, phase, steps=86):
-    pts = []
-    for i in range(steps + 1):
-        x = (width * i) / steps
-        y = base_y + amp * math.sin((i / steps) * freq * 2.0 * math.pi + phase)
-        pts.append(f"{'M' if i == 0 else 'L'} {x:.1f},{y:.1f}")
-    return " ".join(pts)
-
-
 def activity_svg(d):
     days = d.get("days", []) if d else []
     if not days:
@@ -434,7 +644,6 @@ def activity_svg(d):
         x = pad_l + (plot_w * i / max(n - 1, 1))
         if max_val > 0 and cnt > 0:
             norm = cnt / float(max_val)
-            # Blended curve keeps moderate days visible while letting peaks stand tall
             blended = 0.45 * norm + 0.55 * math.sqrt(norm)
             half_h = max(4.2, blended * max_half_h)
         else:
@@ -463,7 +672,6 @@ def activity_svg(d):
         )
         bar_coords.append((x, center_y - half_h, dt_str, cnt))
 
-    # Smart Peak Highlight Label (flips left when peak is on right side)
     if max_val > 0:
         px, py, pdt, pcnt = bar_coords[peak_idx]
         try:
@@ -512,6 +720,8 @@ def main():
         data = collect()
 
     os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "streak.svg"), "w", encoding="utf-8") as f:
+        f.write(streak_svg(data) + "\n")
     with open(os.path.join(OUT, "stats.svg"), "w", encoding="utf-8") as f:
         f.write(stats_svg(data) + "\n")
     with open(os.path.join(OUT, "top-langs.svg"), "w", encoding="utf-8") as f:
