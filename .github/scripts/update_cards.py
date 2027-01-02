@@ -578,17 +578,38 @@ def langs_svg(d):
     return "\n".join(parts)
 
 
+def smooth_bezier_path(pts, tension=0.22):
+    if not pts:
+        return ""
+    if len(pts) == 1:
+        return f"M {pts[0][0]:.1f},{pts[0][1]:.1f}"
+    d = [f"M {pts[0][0]:.1f},{pts[0][1]:.1f}"]
+    n = len(pts)
+    for i in range(n - 1):
+        p0 = pts[max(i - 1, 0)]
+        p1 = pts[i]
+        p2 = pts[i + 1]
+        p3 = pts[min(i + 2, n - 1)]
+        c1x = p1[0] + (p2[0] - p0[0]) * tension
+        c1y = p1[1] + (p2[1] - p0[1]) * tension
+        c2x = p2[0] - (p3[0] - p1[0]) * tension
+        c2y = p2[1] - (p3[1] - p1[1]) * tension
+        d.append(f"C {c1x:.1f},{c1y:.1f} {c2x:.1f},{c2y:.1f} {p2[0]:.1f},{p2[1]:.1f}")
+    return " ".join(d)
+
+
 def activity_svg(d):
     days = d.get("days", []) if d else []
     if not days:
         today = datetime.utcnow().date()
         days = [((today - timedelta(days=30 - i)).strftime("%Y-%m-%d"), 0) for i in range(31)]
 
-    w, h = 860, 232
-    center_y = 132.0
-    max_half_h = 56.0
-    pad_l, pad_r = 56.5, 56.5
+    w, h = 860, 240
+    center_y = 126.0
+    max_half_h = 54.0
+    pad_l, pad_r = 46.0, 46.0
     plot_w = w - pad_l - pad_r
+    axis_y = 192.0
 
     counts = [int(c) for _, c in days]
     total_31 = sum(counts)
@@ -600,6 +621,13 @@ def activity_svg(d):
     for i, c in enumerate(counts):
         if c >= counts[peak_idx]:
             peak_idx = i
+
+    parsed_dates = []
+    for dt_str, _ in days:
+        try:
+            parsed_dates.append(datetime.strptime(dt_str, "%Y-%m-%d"))
+        except Exception:
+            parsed_dates.append(None)
 
     wave_a = make_sine_wave(w, center_y, 13.5, 1.45, 0.35)
     wave_b = make_sine_wave(w, center_y, 9.2, 1.45, 3.55)
@@ -624,8 +652,8 @@ def activity_svg(d):
         '  </style>',
         '',
         '  <!-- Centered Header & Telemetry Subtitle -->',
-        f'  <text x="430" y="24" text-anchor="middle" font-family="{MONO}" font-size="10" font-weight="700" letter-spacing="2" fill="{SLATE}">CONTRIBUTION WAVEFORM • LAST 31 DAYS</text>',
-        f'  <text x="430" y="45" text-anchor="middle" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{MINT}">'
+        f'  <text x="430" y="22" text-anchor="middle" font-family="{MONO}" font-size="10" font-weight="700" letter-spacing="2" fill="{SLATE}">CONTRIBUTION WAVEFORM • LAST 31 DAYS</text>',
+        f'  <text x="430" y="42" text-anchor="middle" font-family="{MONO}" font-size="11.2" font-weight="700" fill="{MINT}">'
         f'{total_31:,} Contributions <tspan fill="{SLATE}" font-weight="500">  •  {active_days} Active Days  •  Avg {avg_day:.1f}/day</tspan></text>',
         '',
         '  <!-- Subtle Floating Topographic Waves -->',
@@ -633,7 +661,7 @@ def activity_svg(d):
         f'  <path d="{wave_b}" fill="none" stroke="{MINT}" stroke-width="0.7" opacity="0.14" class="wave-b"/>',
         '',
         '  <!-- Center Horizon Line -->',
-        f'  <line x1="24" y1="{center_y:.1f}" x2="836" y2="{center_y:.1f}" stroke="url(#horizon)" stroke-width="1"/>',
+        f'  <line x1="20" y1="{center_y:.1f}" x2="{w - 20}" y2="{center_y:.1f}" stroke="url(#horizon)" stroke-width="1"/>',
         '',
         '  <!-- Mirrored Waveform Bars -->',
     ]
@@ -647,24 +675,24 @@ def activity_svg(d):
             blended = 0.45 * norm + 0.55 * math.sqrt(norm)
             half_h = max(4.2, blended * max_half_h)
         else:
-            half_h = 2.5
+            half_h = 2.6
 
         if i == peak_idx and cnt > 0:
-            color = MINT
-            sw = 4.4
-            op = "1"
+            color, sw, op = MINT, 4.4, "1"
         elif cnt > 0 and max_val > 0 and cnt >= max_val * 0.15:
-            color = WHITE
-            sw = 3.0
-            op = "0.95"
+            color, sw, op = WHITE, 3.0, "0.95"
         elif cnt > 0:
-            color = SILVER
-            sw = 2.8
-            op = "0.78"
+            color, sw, op = SILVER, 2.8, "0.78"
         else:
-            color = SLATE_BAR
-            sw = 2.6
-            op = "0.65"
+            color, sw, op = SLATE_BAR, 2.6, "0.65"
+
+        # Faint vertical alignment guide connecting active bar straight to its exact date below
+        if cnt > 0:
+            guide_op = "0.45" if i == peak_idx else "0.18"
+            parts.append(
+                f'  <line x1="{x:.1f}" y1="{center_y + half_h + 2:.1f}" x2="{x:.1f}" y2="{axis_y - 2:.1f}" '
+                f'stroke="{MINT}" stroke-width="0.7" stroke-dasharray="2 3" opacity="{guide_op}"/>'
+            )
 
         parts.append(
             f'  <line x1="{x:.1f}" y1="{center_y - half_h:.1f}" x2="{x:.1f}" y2="{center_y + half_h:.1f}" '
@@ -672,12 +700,11 @@ def activity_svg(d):
         )
         bar_coords.append((x, center_y - half_h, dt_str, cnt))
 
+    # Smart Peak Highlight Label
     if max_val > 0:
         px, py, pdt, pcnt = bar_coords[peak_idx]
-        try:
-            p_label = datetime.strptime(pdt, "%Y-%m-%d").strftime("%d %b")
-        except Exception:
-            p_label = pdt[-5:]
+        p_obj = parsed_dates[peak_idx]
+        p_label = p_obj.strftime("%d %b") if p_obj else pdt[-5:]
         parts.append('')
         parts.append('  <!-- Peak Highlight Label -->')
         parts.append(f'  <circle cx="{px:.1f}" cy="{py - 2:.1f}" r="3" fill="none" stroke="{MINT}" stroke-width="1.2" class="peak-ring"/>')
@@ -693,22 +720,52 @@ def activity_svg(d):
                 f'font-size="9.5" font-weight="700" fill="{MINT}">Peak: {pcnt} • {p_label}</text>'
             )
 
+    # 1:1 Aligned Daily Axis directly below each waveform bar
     parts.append('')
-    parts.append('  <!-- Date Labels -->')
-    for i, (x, _, dt_str, _) in enumerate(bar_coords):
-        if i % 5 == 0 or i == n - 1:
-            try:
-                lbl = datetime.strptime(dt_str, "%Y-%m-%d").strftime("%d %b")
-            except Exception:
-                lbl = dt_str[-5:]
-            parts.append(
-                f'  <text x="{x:.1f}" y="{h - 16}" text-anchor="middle" font-family="{MONO}" '
-                f'font-size="9.6" fill="{SLATE}">{lbl}</text>'
-            )
+    parts.append('  <!-- 1:1 Aligned Daily Ticks & Date Numbers -->')
+    for i, ((px, _, _, cnt), dt_obj) in enumerate(zip(bar_coords, parsed_dates)):
+        day_lbl = dt_obj.strftime("%d") if dt_obj else days[i][0][-2:]
+        is_peak = i == peak_idx and cnt > 0
+        if is_peak:
+            t_col, t_h, txt_col, f_sz, f_wt = MINT, 5.5, MINT, "9.0", "800"
+        elif cnt > 0:
+            t_col, t_h, txt_col, f_sz, f_wt = MINT, 4.2, WHITE, "8.4", "700"
+        else:
+            t_col, t_h, txt_col, f_sz, f_wt = SLATE_BAR, 2.5, SLATE_MID, "7.9", "500"
+
+        parts.append(f'  <line x1="{px:.1f}" y1="{axis_y:.1f}" x2="{px:.1f}" y2="{axis_y + t_h:.1f}" stroke="{t_col}" stroke-width="1"/>')
+        parts.append(
+            f'  <text x="{px:.1f}" y="{axis_y + 17:.1f}" text-anchor="middle" font-family="{MONO}" '
+            f'font-size="{f_sz}" font-weight="{f_wt}" fill="{txt_col}">{day_lbl}</text>'
+        )
+
+    # Grouped Month Span Labels underneath
+    groups = []
+    for i, dt_obj in enumerate(parsed_dates):
+        key = dt_obj.strftime("%b %Y").upper() if dt_obj else ""
+        if not groups or groups[-1][0] != key:
+            groups.append([key, i, i])
+        else:
+            groups[-1][2] = i
+
+    parts.append('')
+    parts.append('  <!-- Grouped Month Span Labels -->')
+    for key, s_idx, e_idx in groups:
+        if not key:
+            continue
+        sx = bar_coords[s_idx][0] - 8.0
+        ex = bar_coords[e_idx][0] + 8.0
+        mx = (sx + ex) / 2.0
+        parts.append(f'  <line x1="{sx:.1f}" y1="{axis_y + 24:.1f}" x2="{ex:.1f}" y2="{axis_y + 24:.1f}" stroke="{TRACK}" stroke-width="1"/>')
+        parts.append(f'  <line x1="{sx:.1f}" y1="{axis_y + 21:.1f}" x2="{sx:.1f}" y2="{axis_y + 24:.1f}" stroke="{TRACK}" stroke-width="1"/>')
+        parts.append(f'  <line x1="{ex:.1f}" y1="{axis_y + 21:.1f}" x2="{ex:.1f}" y2="{axis_y + 24:.1f}" stroke="{TRACK}" stroke-width="1"/>')
+        parts.append(
+            f'  <text x="{mx:.1f}" y="{axis_y + 36:.1f}" text-anchor="middle" font-family="{MONO}" '
+            f'font-size="8.0" font-weight="700" letter-spacing="1.4" fill="{SLATE}">{key}</text>'
+        )
 
     parts.append('</svg>')
     return "\n".join(parts)
-
 
 def main():
     if PLACEHOLDER:
