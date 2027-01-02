@@ -18,7 +18,7 @@
 
   <!-- Centered Header & Telemetry Subtitle -->
   <text x="430" y="24" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" letter-spacing="2" fill="#94A3B8">CONTRIBUTION WAVEFORM • LAST 31 DAYS</text>
-  <text x="430" y="45" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#6EE7B7">175 Contributions <tspan fill="#94A3B8" font-weight="500">  •  31 Active Days  •  Avg 5.6/day</tspan></text>
+  <text x="430" y="45" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#6EE7B7">177 Contributions <tspan fill="#94A3B8" font-weight="500">  •  31 Active Days  •  Avg 5.7/day</tspan></text>
 
   <!-- Subtle Floating Topographic Waves -->
   <path d="M 0.0,136.6 L 10.0,137.9 L 20.0,139.2 L 30.0,140.4 L 40.0,141.4 L 50.0,142.4 L 60.0,143.3 L 70.0,144.0 L 80.0,144.6 L 90.0,145.0 L 100.0,145.3 L 110.0,145.5 L 120.0,145.5 L 130.0,145.3 L 140.0,145.0 L 150.0,144.6 L 160.0,144.0 L 170.0,143.3 L 180.0,142.4 L 190.0,141.5 L 200.0,140.4 L 210.0,139.2 L 220.0,138.0 L 230.0,136.7 L 240.0,135.3 L 250.0,133.9 L 260.0,132.5 L 270.0,131.1 L 280.0,129.7 L 290.0,128.3 L 300.0,126.9 L 310.0,125.6 L 320.0,124.4 L 330.0,123.3 L 340.0,122.2 L 350.0,121.3 L 360.0,120.5 L 370.0,119.8 L 380.0,119.3 L 390.0,118.9 L 400.0,118.6 L 410.0,118.5 L 420.0,118.6 L 430.0,118.8 L 440.0,119.1 L 450.0,119.6 L 460.0,120.2 L 470.0,121.0 L 480.0,121.9 L 490.0,122.9 L 500.0,124.0 L 510.0,125.2 L 520.0,126.4 L 530.0,127.8 L 540.0,129.2 L 550.0,130.6 L 560.0,132.0 L 570.0,133.4 L 580.0,134.8 L 590.0,136.2 L 600.0,137.5 L 610.0,138.8 L 620.0,140.0 L 630.0,141.1 L 640.0,142.1 L 650.0,143.0 L 660.0,143.8 L 670.0,144.4 L 680.0,144.9 L 690.0,145.2 L 700.0,145.4 L 710.0,145.5 L 720.0,145.4 L 730.0,145.1 L 740.0,144.7 L 750.0,144.2 L 760.0,143.5 L 770.0,142.7 L 780.0,141.8 L 790.0,140.8 L 800.0,139.6 L 810.0,138.4 L 820.0,137.1 L 830.0,135.8 L 840.0,134.4 L 850.0,132.9 L 860.0,131.5" fill="none" stroke="#CBD5E1" stroke-width="0.7" opacity="0.16" class="wave-a"/>
@@ -58,7 +58,7 @@
   <line x1="728.8" y1="125.1" x2="728.8" y2="138.9" stroke="#CBD5E1" stroke-width="2.8" stroke-linecap="round" opacity="0.78"/>
   <line x1="753.7" y1="127.8" x2="753.7" y2="136.2" stroke="#CBD5E1" stroke-width="2.8" stroke-linecap="round" opacity="0.78"/>
   <line x1="778.6" y1="126.5" x2="778.6" y2="137.5" stroke="#CBD5E1" stroke-width="2.8" stroke-linecap="round" opacity="0.78"/>
-  <line x1="803.5" y1="126.5" x2="803.5" y2="137.5" stroke="#CBD5E1" stroke-width="2.8" stroke-linecap="round" opacity="0.78"/>
+  <line x1="803.5" y1="123.9" x2="803.5" y2="140.1" stroke="#CBD5E1" stroke-width="2.8" stroke-linecap="round" opacity="0.78"/>
 
   <!-- Peak Highlight Label -->
   <circle cx="131.2" cy="74.0" r="3" fill="none" stroke="#6EE7B7" stroke-width="1.2" class="peak-ring"/>

@@ -44,7 +44,7 @@
   <line x1="20" y1="138" x2="400" y2="138" stroke="url(#stripLine)" stroke-width="1"/>
 
   <!-- 4-Column Centered Metrics (floating, no boxes) -->
-  <text x="64" y="166" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="18" font-weight="800" fill="#F8FAFC" class="metric-val" style="animation-delay:0.00s">182</text>
+  <text x="64" y="166" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="18" font-weight="800" fill="#F8FAFC" class="metric-val" style="animation-delay:0.00s">183</text>
   <text x="64" y="184" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="8.8" letter-spacing="0.9" fill="#94A3B8">COMMITS</text>
   <line x1="118" y1="152" x2="118" y2="184" stroke="#2A303C" stroke-width="1"/>
   <text x="164" y="166" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="18" font-weight="800" fill="#F8FAFC" class="metric-val" style="animation-delay:0.12s">2</text>
