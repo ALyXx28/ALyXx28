@@ -10,9 +10,10 @@ on:
     paths:
       - ".github/scripts/update_cards.py"
       - ".github/workflows/stats.yml"
-      - "profile/stats.svg"
-      - "profile/top-langs.svg"
-      - "profile/activity-graph.svg"
+
+concurrency:
+  group: stats-cards-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -21,17 +22,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Generate cards
+      - name: Generate Topografi Minimalis cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+          OUT_DIR: profile
         run: python3 .github/scripts/update_cards.py
 
-      - name: Commit cards
+      - name: Commit updated cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
-          git diff --cached --quiet || git commit -m "Update stats cards"
+          git add profile/stats.svg profile/top-langs.svg profile/activity-graph.svg
+          if git diff --cached --quiet; then
+            echo "No changes to stats cards."
+            exit 0
+          fi
+          git commit -m "chore(stats): update profile SVG cards [skip ci]"
+          git pull --rebase origin main
           git push
